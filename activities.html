@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activities — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    body.about-page { background: var(--foam); }
+
+    /* ── HERO ── */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(260px, 34vh, 400px);
+      padding: 4.5rem 2rem 2rem 4rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+    body.about-page .msc-page-hero.about-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(7,35,60,.78), rgba(18,58,86,.26)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      z-index: -2;
+    }
+    .msc-page-hero.about-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      z-index: -1; pointer-events: none;
+    }
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative; z-index: 1; max-width: 680px;
+      margin: 0; text-align: left;
+    }
+    .msc-page-hero.about-hero .msc-eyebrow {
+      color: rgba(255,255,255,.92); letter-spacing: .18em; margin-bottom: .8rem;
+    }
+    .msc-page-hero.about-hero .msc-page-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.04; color: #fff; margin-bottom: .85rem;
+    }
+    .msc-page-hero.about-hero .msc-page-title em { color: var(--coral2); }
+    .msc-page-hero.about-hero .msc-page-lead {
+      max-width: 580px; color: rgba(255,255,255,.82);
+      font-size: 1rem; font-weight: 300; line-height: 1.75;
+    }
+
+    /* ── HERO WAVES ── */
+    .msc-hero-waves { position: relative; margin-top: -1px; line-height: 0; }
+    .msc-hero-waves svg { display: block; width: 100%; }
+    .w-cream { fill: var(--foam, #fdf6ee); }
+    .w-gold  { fill: #f0c060; opacity: .6; }
+    .w-turq  { fill: rgba(28,169,201,.5); }
+    .w-deep  { fill: rgba(7,35,60,.85); }
+
+    /* ── LAYOUT ── */
+    .msc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .msc-wrap--wide { max-width: 1280px; }
+
+    /* ── SECTION ── */
+    .act-section { padding: 2.5rem 0 1.5rem; }
+
+    .act-section-head {
+      display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem;
+    }
+    .act-section-head h2 {
+      font-size: 1.45rem; color: var(--bark); margin: 0;
+    }
+    .act-section-head h2 em { color: var(--turq, #1ca9c9); font-style: italic; }
+    .act-section-icon { font-size: 1.2rem; }
+
+    /* ── PILL GRID ── */
+    .act-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: .85rem;
+    }
+
+    /* ── ACTIVITY CARD (compact) ── */
+    .act-card {
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.13);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      box-shadow: 0 8px 24px rgba(16,34,45,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .act-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(16,34,45,.12);
+    }
+    .act-card-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(28,169,201,.16), rgba(255,122,89,.18));
+    }
+    .act-card h3 {
+      font-size: .97rem; color: var(--bark); margin: 0 0 .22rem;
+    }
+    .act-card p {
+      font-size: .86rem; color: rgba(31,41,55,.66); line-height: 1.6; margin: 0;
+    }
+
+    /* orange variant for "stay" section */
+    .act-card--warm {
+      background: #c97b3a;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(180,90,30,.18);
+    }
+    .act-card--warm:hover { box-shadow: 0 18px 44px rgba(180,90,30,.26); }
+    .act-card--warm .act-card-icon {
+      background: rgba(255,255,255,.22);
+    }
+    .act-card--warm h3 { color: #fff; }
+    .act-card--warm p  { color: rgba(255,255,255,.84); }
+
+    /* ── WAVE SEPARATOR ── */
+    .wave-sep { position: relative; height: 56px; margin: .5rem 0 0; overflow: hidden; }
+    .wave-sep svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
+
+    /* ── COASTAL SCENE ── */
+    .msc-page-end {
+      position: relative; height: 160px; overflow: hidden;
+      margin-top: .5rem; isolation: isolate;
+    }
+    .coastal-waves-svg {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      width: 100%; height: 100%; display: block;
+    }
+    .coastal-illus {
+      position: absolute; bottom: 24px; right: 9%;
+      display: flex; align-items: flex-end; gap: .2rem;
+      pointer-events: none; z-index: 5;
+    }
+    .ci-palm     { font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
+    .ci-palm--sm { font-size: 1.8rem; }
+    .ci-hut      { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.15)); }
+    .coastal-birds {
+      position: absolute; top: 16px; right: 22%;
+      color: rgba(7,35,60,.36); font-size: .9rem;
+      letter-spacing: .5rem; pointer-events: none; z-index: 5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .act-pill-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="about-page msc-body">
+
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle"
+        onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html" aria-current="page">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero about-hero">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Mulki coast</p>
+      <h1 class="msc-page-title">30+ ways to <em>feel alive</em></h1>
+      <p class="msc-page-lead">Surf, mangrove paddles, yoga, boat rides, art, café nights, bioluminescence and more — pick what calls you.</p>
+    </div>
+  </section>
+
+  <div class="msc-hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z"/>
+      <path class="w-gold"  d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z"/>
+      <path class="w-turq"  d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 1440,60 L1440,118 L0,118Z"/>
+      <path class="w-deep"  d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z"/>
+    </svg>
+  </div>
+
+  <main class="msc-wrap msc-wrap--wide">
+
+    <!-- WATER & MOTION -->
+    <section class="act-section">
+      <div class="act-section-head">
+        <h2>Water &amp; <em>motion</em></h2>
+        <span class="act-section-icon">🌊</span>
+      </div>
+      <div class="act-pill-grid">
+        <div class="act-card">
+          <div class="act-card-icon">🏄</div>
+          <div><h3>Surfing &amp; wake surf</h3><p>3–7 day courses, single intros, and boat-tow wake sessions.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🛶</div>
+          <div><h3>Kayaking</h3><p>Mangrove tours, sunset paddles, half-day explorer routes.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">⛵</div>
+          <div><h3>Boat ride</h3><p>Island round trips, sunset cruises, private charters.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🎣</div>
+          <div><h3>Fishing</h3><p>Shore casting and small-boat trips with local guides.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🏊</div>
+          <div><h3>Swimming training</h3><p>Open-water confidence with marine safety briefings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(28,169,201,.22)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- LAND, ART & EVENINGS -->
+    <section class="act-section">
+      <div class="act-section-head">
+        <h2>Land, art &amp; <em>evenings</em></h2>
+        <span class="act-section-icon">🍃</span>
+      </div>
+      <div class="act-pill-grid">
+        <div class="act-card">
+          <div class="act-card-icon">🧘</div>
+          <div><h3>Yoga</h3><p>Morning &amp; evening shala slots and full-day coastal retreats.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">📸</div>
+          <div><h3>Photography workshop</h3><p>Drone basics and landscape sessions on the beach.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🎨</div>
+          <div><h3>Landscape painting</h3><p>Plein-air drawing with the sound of waves in the background.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🛹</div>
+          <div><h3>Skating &amp; slackline</h3><p>Flatground, mini ramp, and line sessions under the palms.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🎲</div>
+          <div><h3>Indoor games</h3><p>Carrom, foosball, and slow evenings after the sun drops.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🔥</div>
+          <div><h3>Campfire &amp; flow show</h3><p>Bonfire circles and occasional fire-dance nights.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🧊</div>
+          <div><h3>Ice bath</h3><p>Guided cold plunges paired with breathwork.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(255,122,89,.15)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- STAY, EAT & WELLBEING -->
+    <section class="act-section">
+      <div class="act-section-head">
+        <h2>Stay, eat &amp; <em>wellbeing</em></h2>
+        <span class="act-section-icon">🪷</span>
+      </div>
+      <div class="act-pill-grid">
+        <div class="act-card act-card--warm">
+          <div class="act-card-icon">🏕️</div>
+          <div><h3>Stay</h3><p>Tents, homestay rooms, and private spaces — slow mornings included.</p></div>
+        </div>
+        <div class="act-card act-card--warm">
+          <div class="act-card-icon">🚴</div>
+          <div><h3>Bike rent</h3><p>Hourly or daily — coast roads, temples, hidden lanes.</p></div>
+        </div>
+        <div class="act-card act-card--warm">
+          <div class="act-card-icon">☕</div>
+          <div><h3>Café</h3><p>Fresh juice, seafood, smoothies, and coastal comfort food.</p></div>
+        </div>
+        <div class="act-card act-card--warm">
+          <div class="act-card-icon">🌿</div>
+          <div><h3>Naturopathy</h3><p>Consultations and half-day wellness immersions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(28,169,201,.22)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- CULTURE & SPECIALS -->
+    <section class="act-section">
+      <div class="act-section-head">
+        <h2>Culture &amp; <em>specials</em></h2>
+        <span class="act-section-icon">✨</span>
+      </div>
+      <div class="act-pill-grid">
+        <div class="act-card">
+          <div class="act-card-icon">🌙</div>
+          <div><h3>Bioluminescence</h3><p>Seasonal night paddles when the water glows.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🐂</div>
+          <div><h3>Kambla &amp; Aata</h3><p>Heritage sport and folk evenings — ask us for dates.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🏆</div>
+          <div><h3>Yearly competitions</h3><p>Open surf &amp; water-sports events — spectator or athlete.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🗺️</div>
+          <div><h3>Hidden places</h3><p>Half- and full-day explorations with our crew.</p></div>
+        </div>
+        <div class="act-card">
+          <div class="act-card-icon">🤝</div>
+          <div><h3>Volunteering</h3><p>Short stays and skill exchanges — see Careers.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)"/>
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)"/>
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60"/>
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div>
+        <a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a>
+        <p class="msc-footer-location">Maya Beach, Karnataka</p>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Explore</div>
+        <a href="booking.html">Book</a>
+        <a href="activities.html">Activities</a>
+        <a href="cafe.html">Café</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Club</div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.php">Blog</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true">
+      <span class="msc-deco-pill msc-deco-pill--cyan"></span>
+      <span class="msc-deco-pill msc-deco-pill--cyan2"></span>
+      <span class="msc-deco-pill msc-deco-pill--coral"></span>
+    </div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+
+</body>
+</html>

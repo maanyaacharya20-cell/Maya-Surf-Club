@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    /* ── page background ── */
+    body.contact-page {
+      background: var(--foam);
+    }
+
+    /* ── hero styles ── */
+    .msc-page-hero.about-hero .msc-page-lead {
+      max-width: 620px;
+      color: rgba(255, 255, 255, .85);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .msc-page-hero.blog-hero .msc-eyebrow {
+      color: rgba(255, 255, 255, .95);
+      letter-spacing: .18em;
+      margin-bottom: 1rem;
+    }
+
+    .msc-page-hero.blog-hero .msc-page-title {
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .msc-page-hero.blog-hero .msc-page-title em {
+      color: var(--coral2);
+    }
+
+    /* HERO layout like About page */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(300px, 40vh, 480px);
+      padding: 5rem 1.5rem 2.25rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0;
+      /* removes auto centering */
+      text-align: left;
+      /* aligns text left */
+    }
+
+    .msc-page-hero.about-hero .msc-eyebrow,
+    .msc-page-hero.about-hero .msc-page-title,
+    .msc-page-hero.about-hero .msc-page-lead {
+      text-align: left;
+    }
+
+    .msc-page-hero.blog-hero .msc-page-lead {
+      max-width: 620px;
+      color: rgba(255, 255, 255, .85);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ── wave footer ── */
+    .msc-hero-waves {
+      position: relative;
+      margin-top: -1px;
+      line-height: 0;
+    }
+
+    .msc-hero-waves svg {
+      display: block;
+      width: 100%;
+    }
+
+    .w-cream {
+      fill: var(--foam, #fdf6ee);
+    }
+
+    .w-gold {
+      fill: #f0c060;
+      opacity: .6;
+    }
+
+    .w-turq {
+      fill: rgba(28, 169, 201, .5);
+    }
+
+    .w-deep {
+      fill: rgba(7, 35, 60, .85);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-card {
+      background: #fff;
+      border: 1px solid rgba(10, 37, 51, 0.06);
+      border-left: 4px solid var(--sea);
+      border-radius: var(--card-r);
+      padding: 2rem;
+      box-shadow: 0 20px 52px rgba(10, 37, 51, 0.1);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 56px rgba(10, 37, 51, 0.14);
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-row em {
+      font-style: normal;
+      font-size: 1.25rem;
+    }
+
+    /* ============================================================
+       COASTAL SCENE (page-end illustration)
+    ============================================================ */
+    .msc-page-end {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      margin-top: .5rem;
+      isolation: isolate;
+    }
+
+    .coastal-waves-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .coastal-illus {
+      position: absolute;
+      bottom: 28px;
+      right: 9%;
+      display: flex;
+      align-items: flex-end;
+      gap: .2rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ci-palm {
+      font-size: 2.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .18));
+    }
+
+    .ci-palm--sm {
+      font-size: 2rem;
+    }
+
+    .ci-hut {
+      font-size: 2.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .15));
+    }
+
+    .coastal-birds {
+      position: absolute;
+      top: 18px;
+      right: 22%;
+      color: rgba(7, 35, 60, .38);
+      font-size: .95rem;
+      letter-spacing: .5rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body class="contact-page">
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero about-hero">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Say hello</p>
+      <h1 class="msc-page-title">Contact <em>us</em></h1>
+      <p class="msc-page-lead">Maya Surf Club, Maya Beach — coastal Karnataka. Call, write, or drop a pin on the map.</p>
+    </div>
+  </section>
+  <div class="msc-hero-waves"><svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z" />
+      <path class="w-gold" d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z" />
+      <path class="w-turq" d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 L1440,118 L0,118Z" />
+      <path class="w-deep" d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z" />
+    </svg></div>
+
+  <main class="msc-wrap">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row"><em>📍</em>
+          <div><strong>Location</strong><br />Maya Surf Club, Maya Beach, Karnataka 574154</div>
+        </div>
+        <div class="contact-row"><em>📞</em>
+          <div><strong>Phone</strong><br /><a href="tel:+1234567890" style="color:var(--ocean2)">1234567890</a></div>
+        </div>
+        <div class="contact-row"><em>✉️</em>
+          <div><strong>Email</strong><br /><a href="mailto:mayasurfclub@gmail.com"
+              style="color:var(--ocean2)">mayasurfclub@gmail.com</a></div>
+        </div>
+        <p style="font-size:.9rem;color:rgba(31,41,55,0.62);margin-top:1rem">Medical support and safety briefings are
+          available on site during activities — see FAQ for details.</p>
+      </div>
+      <div class="msc-map">
+        <iframe title="Map — Bada, Karnataka"
+          src="https://maps.google.com/maps?q=5PRV%2BQWQ+Bada+Karnataka&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       COASTAL SCENE (page-end illustration)
+  ============================================================ -->
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)" />
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)" />
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60" />
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div><a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a>
+        <p class="msc-footer-location">Maya Beach, Karnataka</p>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Explore</div><a href="booking.html">Book</a><a
+          href="activities.html">Activities</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Club</div><a href="blog.php">Blog</a><a href="about.html">About</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true"><span class="msc-deco-pill msc-deco-pill--cyan"></span><span
+        class="msc-deco-pill msc-deco-pill--cyan2"></span><span class="msc-deco-pill msc-deco-pill--coral"></span></div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+  <script>
+    (function () {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>

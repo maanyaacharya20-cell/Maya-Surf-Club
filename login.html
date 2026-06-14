@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login — Maya Surf Club</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="maya-theme.css" />
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body class="auth-body">
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink" aria-current="page">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <main class="auth-split">
+    <aside class="auth-visual" aria-hidden="true">
+      <div class="auth-visual-overlay"></div>
+      <p class="auth-quote">“Where every wave tells a story.”</p>
+    </aside>
+    <aside class="auth-panel">
+      <div class="auth-card">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Log in only after you have clicked the verification link in your email.</p>
+        
+        <div id="login-error" class="auth-message auth-message--error" hidden role="alert"></div>
+        <form id="signin" novalidate action="#" method="post">
+          <input type="hidden" name="csrf_token" id="csrf_token_login">
+          <div class="auth-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password"
+              required />
+          </div>
+          <button type="submit" class="auth-submit">Log in</button>
+        </form>
+        <p class="auth-foot">New here? <a href="register.html">Create an account</a></p>
+        <p class="auth-foot auth-foot--admin">Admin? <a href="adminlogin.php?next=admin.php">Login to dashboard</a>.</p>
+      </div>
+    </aside>
+  </main>
+  <script>
+    document.getElementById('signin')?.addEventListener('submit', function (e) { e.preventDefault(); });
+  </script>
+  <script src="./login.js" type="module"></script>
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; authLink.removeAttribute('aria-current'); }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>

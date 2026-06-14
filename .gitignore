@@ -1,0 +1,4 @@
+.env
+backend/mail_config.local.php
+certificates/*.pdf
+*.log

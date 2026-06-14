@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beach Café — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    body.about-page { background: var(--foam); }
+
+    /* ── HERO ── */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(260px, 34vh, 400px);
+      padding: 4.5rem 2rem 2rem 4rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+    body.about-page .msc-page-hero.about-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(7,35,60,.78), rgba(18,58,86,.26)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      z-index: -2;
+    }
+    .msc-page-hero.about-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      z-index: -1; pointer-events: none;
+    }
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative; z-index: 1; max-width: 680px; margin: 0; text-align: left;
+    }
+    .msc-page-hero.about-hero .msc-eyebrow {
+      color: rgba(255,255,255,.92); letter-spacing: .18em; margin-bottom: .8rem;
+    }
+    .msc-page-hero.about-hero .msc-page-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.04; color: #fff; margin-bottom: .85rem;
+    }
+    .msc-page-hero.about-hero .msc-page-title em { color: var(--coral2); }
+    .msc-page-hero.about-hero .msc-page-lead {
+      max-width: 580px; color: rgba(255,255,255,.82);
+      font-size: 1rem; font-weight: 300; line-height: 1.75;
+    }
+
+    /* ── HERO WAVES ── */
+    .msc-hero-waves { position: relative; margin-top: -1px; line-height: 0; }
+    .msc-hero-waves svg { display: block; width: 100%; }
+    .w-cream { fill: var(--foam, #fdf6ee); }
+    .w-gold  { fill: #f0c060; opacity: .6; }
+    .w-turq  { fill: rgba(28,169,201,.5); }
+    .w-deep  { fill: rgba(7,35,60,.85); }
+
+    /* ── LAYOUT ── */
+    .msc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .msc-wrap--wide { max-width: 1280px; }
+
+    /* ── SECTION HEAD ── */
+    .cafe-section { padding: 2.5rem 0 1.5rem; }
+    .cafe-section-head {
+      display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem;
+    }
+    .cafe-section-head h2 { font-size: 1.45rem; color: var(--bark); margin: 0; }
+    .cafe-section-head h2 em { color: var(--turq, #1ca9c9); font-style: italic; }
+    .cafe-section-icon { font-size: 1.2rem; }
+    .cafe-section-sub {
+      color: rgba(31,41,55,.52); font-size: .9rem; margin-bottom: 1.6rem;
+    }
+
+    /* ── MENU GRID ── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .85rem;
+    }
+
+    .menu-card {
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.13);
+      border-radius: 18px;
+      padding: 1.3rem 1.2rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      box-shadow: 0 8px 24px rgba(16,34,45,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(16,34,45,.12);
+    }
+    .menu-card-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, rgba(28,169,201,.16), rgba(255,122,89,.18));
+    }
+    .menu-card-body { flex: 1; }
+    .menu-card-body .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--bark); margin: 0 0 .18rem;
+    }
+    .menu-card-body .price {
+      color: var(--coral2); font-weight: 600; font-size: .92rem; margin: 0;
+    }
+
+    /* ── SPECIALS — warm orange cards ── */
+    .menu-card--warm {
+      background: #c97b3a;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(180,90,30,.18);
+    }
+    .menu-card--warm:hover { box-shadow: 0 18px 44px rgba(180,90,30,.26); }
+    .menu-card--warm .menu-card-icon { background: rgba(255,255,255,.22); }
+    .menu-card--warm .menu-card-body .name { color: #fff; font-size: 1rem; }
+    .menu-card--warm .menu-card-body .price { color: rgba(255,255,255,.88); }
+
+    /* ── RESERVE BANNER ── */
+    .reserve-banner {
+      margin: 2rem 0 0;
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.14);
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 8px 28px rgba(16,34,45,.08);
+      flex-wrap: wrap;
+    }
+    .reserve-banner p {
+      color: rgba(31,41,55,.68); font-size: .95rem; margin: 0; max-width: 520px;
+    }
+    .reserve-banner strong { color: var(--bark); }
+    .reserve-btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--coral2); color: #fff;
+      font-weight: 600; font-size: .93rem;
+      padding: .75rem 1.75rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 28px rgba(232,112,58,.28);
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+    .reserve-btn:hover { background: var(--coral); transform: translateY(-2px); }
+
+    /* ── WAVE SEPARATOR ── */
+    .wave-sep { position: relative; height: 56px; margin: .5rem 0 0; overflow: hidden; }
+    .wave-sep svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
+
+    /* ── COASTAL SCENE ── */
+    .msc-page-end {
+      position: relative; height: 160px; overflow: hidden;
+      margin-top: .5rem; isolation: isolate;
+    }
+    .coastal-waves-svg {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      width: 100%; height: 100%; display: block;
+    }
+    .coastal-illus {
+      position: absolute; bottom: 24px; right: 9%;
+      display: flex; align-items: flex-end; gap: .2rem;
+      pointer-events: none; z-index: 5;
+    }
+    .ci-palm     { font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
+    .ci-palm--sm { font-size: 1.8rem; }
+    .ci-hut      { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.15)); }
+    .coastal-birds {
+      position: absolute; top: 16px; right: 22%;
+      color: rgba(7,35,60,.36); font-size: .9rem;
+      letter-spacing: .5rem; pointer-events: none; z-index: 5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .reserve-banner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body class="about-page msc-body">
+
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle"
+        onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html" aria-current="page">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero about-hero">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Fuel &amp; flavour</p>
+      <h1 class="msc-page-title">Maya Beach <em>Café</em></h1>
+      <p class="msc-page-lead">Coconuts, coastal seafood, smoothie bowls and filter coffee — feet in the sand, plates full of honest Karnataka coast flavour.</p>
+    </div>
+  </section>
+
+  <div class="msc-hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z"/>
+      <path class="w-gold"  d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z"/>
+      <path class="w-turq"  d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 1440,60 L1440,118 L0,118Z"/>
+      <path class="w-deep"  d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z"/>
+    </svg>
+  </div>
+
+  <main class="msc-wrap msc-wrap--wide">
+
+    <!-- DRINKS & SIPS -->
+    <section class="cafe-section">
+      <div class="cafe-section-head">
+        <h2>Drinks &amp; <em>sips</em></h2>
+        <span class="cafe-section-icon">🥤</span>
+      </div>
+      <p class="cafe-section-sub">Fresh, cold, and local — straight from the coast</p>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-icon">🥥</div>
+          <div class="menu-card-body"><p class="name">Fresh coconut</p><p class="price">₹60</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍹</div>
+          <div class="menu-card-body"><p class="name">Fresh juice</p><p class="price">₹100</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🥤</div>
+          <div class="menu-card-body"><p class="name">Smoothie bowl</p><p class="price">₹150</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">☕</div>
+          <div class="menu-card-body"><p class="name">Filter coffee</p><p class="price">₹30</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🫖</div>
+          <div class="menu-card-body"><p class="name">Masala chai</p><p class="price">₹40</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(28,169,201,.22)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- FOOD & PLATES -->
+    <section class="cafe-section">
+      <div class="cafe-section-head">
+        <h2>Food &amp; <em>plates</em></h2>
+        <span class="cafe-section-icon">🍽️</span>
+      </div>
+      <p class="cafe-section-sub">Seasonal catches and local flavour — changes with the tide</p>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-icon">🦞</div>
+          <div class="menu-card-body"><p class="name">Seafood platter</p><p class="price">₹350</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍛</div>
+          <div class="menu-card-body"><p class="name">Fish curry rice</p><p class="price">₹120</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍤</div>
+          <div class="menu-card-body"><p class="name">Prawn fry</p><p class="price">₹180</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🥗</div>
+          <div class="menu-card-body"><p class="name">Beach salad</p><p class="price">₹90</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍞</div>
+          <div class="menu-card-body"><p class="name">Beach snacks</p><p class="price">₹80</p></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍳</div>
+          <div class="menu-card-body"><p class="name">Egg breakfast</p><p class="price">₹70</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(255,122,89,.15)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- CAFÉ SPECIALS -->
+    <section class="cafe-section">
+      <div class="cafe-section-head">
+        <h2>Café <em>specials</em></h2>
+        <span class="cafe-section-icon">✨</span>
+      </div>
+      <p class="cafe-section-sub">The things worth coming back for</p>
+      <div class="menu-grid">
+        <div class="menu-card menu-card--warm">
+          <div class="menu-card-icon">🌅</div>
+          <div class="menu-card-body"><p class="name">Surfer's breakfast</p><p class="price">₹160</p></div>
+        </div>
+        <div class="menu-card menu-card--warm">
+          <div class="menu-card-icon">🎋</div>
+          <div class="menu-card-body"><p class="name">Bamboo rice bowl</p><p class="price">₹140</p></div>
+        </div>
+        <div class="menu-card menu-card--warm">
+          <div class="menu-card-icon">🍌</div>
+          <div class="menu-card-body"><p class="name">Banana pancakes</p><p class="price">₹90</p></div>
+        </div>
+        <div class="menu-card menu-card--warm">
+          <div class="menu-card-icon">🫙</div>
+          <div class="menu-card-body"><p class="name">Overnight oats</p><p class="price">₹110</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVE BANNER -->
+    <div class="reserve-banner">
+      <p><strong>Planning a group meal or table by the shore?</strong><br>Let us know your timing and we'll have it ready — contact us for group bookings and special requests.</p>
+      <a href="booking.php" class="reserve-btn">Reserve a table →</a>
+    </div>
+
+  </main>
+
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)"/>
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)"/>
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60"/>
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div>
+        <a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a>
+        <p class="msc-footer-location">Maya Beach, Karnataka</p>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Visit</div>
+        <a href="contact.html">Directions</a>
+        <a href="booking.php">Book activities</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Club</div>
+        <a href="about.html">About</a>
+        <a href="activities.html">Activities</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true">
+      <span class="msc-deco-pill msc-deco-pill--cyan"></span>
+      <span class="msc-deco-pill msc-deco-pill--cyan2"></span>
+      <span class="msc-deco-pill msc-deco-pill--coral"></span>
+    </div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+</html>

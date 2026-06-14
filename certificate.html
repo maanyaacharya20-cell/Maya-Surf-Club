@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Certificate — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    /* ── page background ── */
+    body.certificate-page {
+      background: var(--foam);
+    }
+
+    /* ── hero styles ── */
+    .msc-page-hero.about-hero .msc-page-lead {
+      max-width: 620px;
+      color: rgba(255, 255, 255, .85);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* HERO layout like About page */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(300px, 40vh, 480px);
+      padding: 5rem 1.5rem 2.25rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0;
+      /* removes auto centering */
+      text-align: left;
+      /* aligns text left */
+    }
+
+    .msc-page-hero.about-hero .msc-eyebrow,
+    .msc-page-hero.about-hero .msc-page-title,
+    .msc-page-hero.about-hero .msc-page-lead {
+      text-align: left;
+    }
+
+    /* ── wave footer ── */
+    .msc-hero-waves {
+      position: relative;
+      margin-top: -1px;
+      line-height: 0;
+    }
+
+    .msc-hero-waves svg {
+      display: block;
+      width: 100%;
+    }
+
+    .w-cream {
+      fill: var(--foam, #fdf6ee);
+    }
+
+    .w-gold {
+      fill: #f0c060;
+      opacity: .6;
+    }
+
+    .w-turq {
+      fill: rgba(28, 169, 201, .5);
+    }
+
+    .w-deep {
+      fill: rgba(7, 35, 60, .85);
+    }
+
+    .cert-box {
+      max-width: 480px;
+      margin: 1.5rem auto 0;
+      padding: 2.25rem;
+    }
+
+    main.msc-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ============================================================
+       COASTAL SCENE (page-end illustration)
+    ============================================================ */
+    .msc-page-end {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      margin-top: .5rem;
+      isolation: isolate;
+    }
+
+    .coastal-waves-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .coastal-illus {
+      position: absolute;
+      bottom: 28px;
+      right: 9%;
+      display: flex;
+      align-items: flex-end;
+      gap: .2rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ci-palm {
+      font-size: 2.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .18));
+    }
+
+    .ci-palm--sm {
+      font-size: 2rem;
+    }
+
+    .ci-hut {
+      font-size: 2.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .15));
+    }
+
+    .coastal-birds {
+      position: absolute;
+      top: 18px;
+      right: 22%;
+      color: rgba(7, 35, 60, .38);
+      font-size: .95rem;
+      letter-spacing: .5rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body class="certificate-page about-page msc-body">
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html" aria-current="page">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero about-hero">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Graduates</p>
+      <h1 class="msc-page-title">Your <em>certificate</em></h1>
+      <p class="msc-page-lead"><em>Certificates</em> issued for completed skill-based courses and activities. Café and dining reservations are not eligible. Enter the email you used when you completed a course and your browser will download your PDF.</p>
+    </div>
+  </section>
+  <div class="msc-hero-waves"><svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z" />
+      <path class="w-gold" d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z" />
+      <path class="w-turq" d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 L1440,118 L0,118Z" />
+      <path class="w-deep" d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z" />
+    </svg></div>
+
+  <main class="msc-wrap">
+    <h2 class="msc-section-title">Download</h2>
+    <div class="cert-box msc-dash-card">
+      <div class="msc-field">
+        <label for="email">Email on file</label>
+        <input class="msc-input" type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <p id="cert-msg" style="display:none;margin-top:12px;font-size:14px;color:var(--ocean);"></p>
+      <button type="button" id="cert-btn" class="msc-btn msc-btn-ocean" style="width:100%"
+        onclick="getCertificate()">Download certificate</button>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       COASTAL SCENE (page-end illustration)
+  ============================================================ -->
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)" />
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)" />
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60" />
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div><a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a></div>
+      <div>
+        <div class="msc-foot-heading">Explore</div><a href="check_status.html">Booking status</a><a
+          href="booking.html">Book</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Club</div><a href="contact.html">Help</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true"><span class="msc-deco-pill msc-deco-pill--cyan"></span><span
+        class="msc-deco-pill msc-deco-pill--cyan2"></span><span class="msc-deco-pill msc-deco-pill--coral"></span></div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <script>
+    function getCertificate() {
+      var email = document.getElementById('email').value;
+      var btn = document.getElementById('cert-btn');
+      var msg = document.getElementById('cert-msg');
+      if (!email.trim()) {
+        alert('Please enter your email.');
+        return;
+      }
+      if (msg) {
+        msg.style.display = 'block';
+        msg.textContent = 'Checking your booking…';
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Working…';
+      }
+      fetch('backend/certificate.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=' + encodeURIComponent(email.trim()),
+      })
+        .then(function (res) {
+          if (!res.ok) {
+            return res.text().then(function (msg) {
+              alert(msg || 'Server error (' + res.status + ').');
+            });
+          }
+          // Response is a PDF blob - download it
+          return res.blob().then(function (blob) {
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Maya_Surf_Club_Certificate.pdf';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+          });
+        })
+        .catch(function () {
+          alert('Could not reach the server. Open this page via http://127.0.0.1/... (XAMPP) and make sure Apache is running.');
+        })
+        .finally(function () {
+          if (msg) msg.textContent = '';
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Download certificate';
+          }
+        });
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>

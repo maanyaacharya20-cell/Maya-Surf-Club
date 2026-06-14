@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    body.about-page { background: var(--foam); }
+
+    /* ── HERO ── */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(260px, 34vh, 400px);
+      padding: 4.5rem 2rem 2rem 4rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+    body.about-page .msc-page-hero.about-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(7,35,60,.78), rgba(18,58,86,.26)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      z-index: -2;
+    }
+    .msc-page-hero.about-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      z-index: -1; pointer-events: none;
+    }
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative; z-index: 1; max-width: 680px; margin: 0; text-align: left;
+    }
+    .msc-page-hero.about-hero .msc-eyebrow { color: rgba(255,255,255,.92); letter-spacing: .18em; margin-bottom: .8rem; }
+    .msc-page-hero.about-hero .msc-page-title { font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 1.04; color: #fff; margin-bottom: .85rem; }
+    .msc-page-hero.about-hero .msc-page-title em { color: var(--coral2); }
+    .msc-page-hero.about-hero .msc-page-lead { max-width: 580px; color: rgba(255,255,255,.82); font-size: 1rem; font-weight: 300; line-height: 1.75; }
+
+    /* ── WAVES ── */
+    .msc-hero-waves { position: relative; margin-top: -1px; line-height: 0; }
+    .msc-hero-waves svg { display: block; width: 100%; }
+    .w-cream { fill: var(--foam, #fdf6ee); }
+    .w-gold  { fill: #f0c060; opacity: .6; }
+    .w-turq  { fill: rgba(28,169,201,.5); }
+    .w-deep  { fill: rgba(7,35,60,.85); }
+
+    /* ── LAYOUT ── */
+    .msc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .msc-wrap--wide { max-width: 1280px; }
+
+    /* ── SECTION HEAD ── */
+    .blog-section { padding: 2.5rem 0 1.5rem; }
+    .blog-section-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .35rem; }
+    .blog-section-head h2 { font-size: 1.45rem; color: var(--bark); margin: 0; }
+    .blog-section-head h2 em { color: var(--turq, #1ca9c9); font-style: italic; }
+    .blog-section-sub { color: rgba(31,41,55,.52); font-size: .9rem; margin-bottom: 1.6rem; }
+
+    /* ── BLOG CARDS ── */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .post-card {
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.13);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(16,34,45,.07);
+      transition: transform .22s, box-shadow .22s;
+      display: flex;
+      flex-direction: column;
+    }
+    .post-card:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(16,34,45,.12); }
+
+    .post-visual {
+      height: 130px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+    .v1 { background: linear-gradient(135deg, #07233c 0%, #1ca9c9 100%); }
+    .v2 { background: linear-gradient(135deg, #557087 0%, #84a0bd 100%); }
+    .v3 { background: linear-gradient(135deg, #c97b3a 0%, #fbd437 100%); }
+
+    .post-body { padding: 1.1rem 1.2rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .post-meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--coral2); margin-bottom: .3rem; }
+    .post-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--bark); margin-bottom: .4rem; line-height: 1.3; }
+    .post-excerpt { font-size: .88rem; color: rgba(31,41,55,.64); font-weight: 300; line-height: 1.65; flex: 1; }
+
+    /* ── WAVE SEP ── */
+    .wave-sep { position: relative; height: 56px; margin: .5rem 0 0; overflow: hidden; }
+    .wave-sep svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
+
+    /* ── GUEST FORM ── */
+    .guest-form-wrap {
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.14);
+      border-radius: 20px;
+      padding: 2rem 2rem 1.8rem;
+      box-shadow: 0 8px 28px rgba(16,34,45,.08);
+      border-top: 3px solid rgba(28,169,201,.45);
+    }
+    .guest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+
+    .msc-field { margin-bottom: .85rem; }
+    .msc-field label { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--tide); margin-bottom: .3rem; }
+    .msc-input, .msc-textarea {
+      width: 100%; padding: .6rem .85rem;
+      border: 1px solid rgba(28,169,201,.2);
+      border-radius: 10px; font-family: inherit; font-size: .93rem;
+      background: #fff; color: var(--ink);
+      transition: border-color .18s;
+    }
+    .msc-input:focus, .msc-textarea:focus { outline: none; border-color: rgba(28,169,201,.5); }
+    .msc-input::placeholder, .msc-textarea::placeholder { color: rgba(31,41,55,.35); }
+    .msc-textarea { min-height: 110px; resize: vertical; }
+
+    .submit-btn {
+      width: 100%; padding: .78rem;
+      background: var(--bark); color: #fff;
+      border: none; border-radius: 50px;
+      font-family: inherit; font-size: .93rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .2s;
+      margin-top: .4rem;
+    }
+    .submit-btn:hover { background: var(--ocean2); transform: translateY(-1px); }
+
+    /* ── GUEST POSTS ── */
+    .u-post {
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.13);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 6px 20px rgba(16,34,45,.06);
+    }
+    .u-post-meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--coral2); margin-bottom: .25rem; }
+    .u-post-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--bark); margin-bottom: .2rem; }
+    .u-post-by { color: rgba(31,41,55,.52); font-size: .85rem; margin-bottom: .65rem; }
+    .u-post-content { font-size: .92rem; color: rgba(31,41,55,.68); font-weight: 300; line-height: 1.72; }
+
+    /* ── MORE LINE ── */
+    .more-line { margin-top: 1.5rem; text-align: center; color: var(--tide); font-size: .88rem; }
+    .more-line a { color: var(--ocean2); }
+
+    /* ── TOAST ── */
+    #blogToast {
+      position: fixed; left: 50%; bottom: 26px;
+      transform: translateX(-50%) translateY(18px);
+      border: 1px solid rgba(0,0,0,.12); color: #fff;
+      padding: 12px 18px; border-radius: 999px;
+      opacity: 0; transition: opacity .25s, transform .25s;
+      z-index: 9999; font-size: 13px;
+      max-width: 92vw; text-align: center; pointer-events: none;
+    }
+
+    /* ── COASTAL SCENE ── */
+    .msc-page-end { position: relative; height: 160px; overflow: hidden; margin-top: 1.5rem; isolation: isolate; }
+    .coastal-waves-svg { position: absolute; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; display: block; }
+    .coastal-illus { position: absolute; bottom: 24px; right: 9%; display: flex; align-items: flex-end; gap: .2rem; pointer-events: none; z-index: 5; }
+    .ci-palm     { font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
+    .ci-palm--sm { font-size: 1.8rem; }
+    .ci-hut      { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.15)); }
+    .coastal-birds { position: absolute; top: 16px; right: 22%; color: rgba(7,35,60,.36); font-size: .9rem; letter-spacing: .5rem; pointer-events: none; z-index: 5; }
+
+    @media (max-width: 640px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .guest-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="about-page msc-body">
+
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle"
+        onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php" aria-current="page">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero about-hero">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Stories from the coast</p>
+      <h1 class="msc-page-title">Notes from <em>Mulki</em></h1>
+      <p class="msc-page-lead">Guides, guest diaries, and behind-the-scenes from our surf family — new posts land here first.</p>
+    </div>
+  </section>
+
+  <div class="msc-hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z"/>
+      <path class="w-gold"  d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z"/>
+      <path class="w-turq"  d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 1440,60 L1440,118 L0,118Z"/>
+      <path class="w-deep"  d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z"/>
+    </svg>
+  </div>
+
+  <main class="msc-wrap msc-wrap--wide">
+
+    <!-- FEATURED POSTS -->
+    <section class="blog-section">
+      <div class="blog-section-head">
+        <h2>From the <em>team</em></h2>
+        <span style="font-size:1.2rem">📖</span>
+      </div>
+      <p class="blog-section-sub">Guides, season tips, and stories from the water</p>
+      <div class="blog-grid">
+        <article class="post-card">
+          <div class="post-visual v1"></div>
+          <div class="post-body">
+            <div class="post-meta">Surf · Apr 2026</div>
+            <h2 class="post-title">Best months to surf Mulki</h2>
+            <p class="post-excerpt">From monsoon closures to winter swells — a month-by-month look at tide windows, crowd levels, and what to pack.</p>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-visual v2"></div>
+          <div class="post-body">
+            <div class="post-meta">Wellness · Mar 2026</div>
+            <h2 class="post-title">Ice bath mornings: a guest diary</h2>
+            <p class="post-excerpt">Seven sunrises, seven plunges — how cold water and yoga on the sand rewired one traveller's nervous system.</p>
+          </div>
+        </article>
+        <article class="post-card">
+          <div class="post-visual v3"></div>
+          <div class="post-body">
+            <div class="post-meta">Nature · Feb 2026</div>
+            <h2 class="post-title">Kayaking the mangroves at dawn</h2>
+            <p class="post-excerpt">Kingfishers, herons, and glass-still water before the coast wakes up — route notes from our guides.</p>
+          </div>
+        </article>
+      </div>
+      <p class="more-line">More stories coming soon. <a href="booking.php">Book a trip</a> and you might be in the next feature.</p>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(28,169,201,.22)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- SHARE YOUR EXPERIENCE -->
+    <section class="blog-section">
+      <div class="blog-section-head">
+        <h2>Share your <em>experience</em></h2>
+        <span style="font-size:1.2rem">✍️</span>
+      </div>
+      <p class="blog-section-sub">Write a quick guest post — it will appear below instantly</p>
+
+      <div class="guest-form-wrap">
+        <form id="blogPostForm">
+          <input type="hidden" name="csrf_token" id="csrf_token_blog">
+          <div class="guest-grid">
+            <div class="msc-field">
+              <label>Your name</label>
+              <input class="msc-input" name="name" required placeholder="Your name" />
+            </div>
+            <div class="msc-field">
+              <label>Email (optional)</label>
+              <input class="msc-input" type="email" name="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="msc-field">
+            <label>Title</label>
+            <input class="msc-input" name="title" required placeholder="e.g. My first surf lesson at Maya" />
+          </div>
+          <div class="msc-field">
+            <label>Your experience</label>
+            <textarea class="msc-textarea" name="content" required
+              placeholder="Tell your story… what you did, how it felt, tips for others"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Post my experience</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="wave-sep" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(255,122,89,.15)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- GUEST POSTS LIVE -->
+    <section class="blog-section">
+      <div class="blog-section-head">
+        <h2>Guest posts <em>live</em></h2>
+        <span style="font-size:1.2rem">🌊</span>
+      </div>
+      <p class="blog-section-sub">From the community — real stories, real people</p>
+      <div class="blog-grid" id="blogFeed"></div>
+    </section>
+
+  </main>
+
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)"/>
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)"/>
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60"/>
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div>
+        <a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a>
+        <p class="msc-footer-location">Mulki, Karnataka</p>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Links</div>
+        <a href="hopa.html">Home</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Book</div>
+        <a href="booking.php">Booking</a>
+        <a href="check_status.html">Status</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true">
+      <span class="msc-deco-pill msc-deco-pill--cyan"></span>
+      <span class="msc-deco-pill msc-deco-pill--cyan2"></span>
+      <span class="msc-deco-pill msc-deco-pill--coral"></span>
+    </div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <div id="blogToast"></div>
+  <script src="blog.js?v=1"></script>
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+</html>

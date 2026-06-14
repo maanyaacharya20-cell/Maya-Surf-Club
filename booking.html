@@ -1,0 +1,1249 @@
+<?php
+// Start session and generate CSRF token BEFORE HTML is sent
+include "backend/csrf_helper.php";
+$csrfToken = getCsrfToken();
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Adventure — Maya Surf Club</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.gstatic.com" />
+  <script type="module" src="booking-auth.js?v=5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="maya-theme.css">
+  <link rel="stylesheet" href="booking.css">
+  <style>
+    /* ── OVERRIDE booking.css with reference theme ── */
+    :root {
+      --ink: #1a2e3a;
+      --bark: #0a2533;
+      --sand: #faf5e9;
+      --sand2: #fff9e5;
+      --sand3: rgba(10, 37, 51, 0.12);
+      --tide: #557087;
+      --ocean: #0a2533;
+      --ocean2: #0f3b65;
+      --sea: #22b2c3;
+      --foam: #faf5e9;
+      --coral: #f27d52;
+      --coral2: #ff7f50;
+      --moss: #22b2c3;
+      --gold: #fbd437;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 48px 24px 40px;
+      background:
+        linear-gradient(160deg, rgba(31, 63, 76, .70) 0%, rgba(31, 63, 76, .78) 45%, rgba(85, 112, 135, .82) 100%),
+        url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header>*:not(.ph-waves) {
+      position: relative;
+      z-index: 3;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--foam));
+    }
+
+    .ph-tag {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--coral2);
+      margin-bottom: 12px;
+    }
+
+    .ph-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 7vw, 86px);
+      letter-spacing: .02em;
+      line-height: 1.02;
+      color: #fff;
+      font-weight: 300;
+    }
+
+    .ph-title em {
+      color: var(--coral2);
+      font-style: italic;
+      display: block;
+    }
+
+    .ph-sub {
+      font-size: 15px;
+      color: rgba(240, 250, 255, 0.65);
+      margin-top: 14px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    /* Enhanced header waves (parallax) */
+    .ph-waves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 96px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ph-wave {
+      position: absolute;
+      left: -4%;
+      width: 108%;
+      height: 96px;
+      bottom: 0;
+      display: block;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.25));
+    }
+
+    @keyframes phDrift {
+      0% {
+        transform: translateX(0)
+      }
+
+      50% {
+        transform: translateX(-48px)
+      }
+
+      100% {
+        transform: translateX(0)
+      }
+    }
+
+    .ph-wave.w1 {
+      opacity: .9;
+      animation: phDrift 7s ease-in-out infinite;
+    }
+
+    .ph-wave.w2 {
+      opacity: .85;
+      animation: phDrift 10s ease-in-out infinite reverse;
+    }
+
+    .ph-wave.w3 {
+      opacity: .75;
+      animation: phDrift 13s ease-in-out infinite;
+    }
+
+    /* LAYOUT */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 32px 80px;
+    }
+
+    /* ACTIVITY SELECTOR */
+    .activity-picker {
+      margin-bottom: 36px;
+    }
+
+    .ap-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: .02em;
+      color: var(--bark);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .cat-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--sand3);
+      background: #fff;
+      color: var(--bark);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .cat-pill.active,
+    .cat-pill:hover {
+      background: var(--ocean);
+      border-color: var(--ocean);
+      color: #fff;
+    }
+
+    .act-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .act-tile {
+      border-radius: 20px;
+      border: 1.5px solid var(--sand3);
+      background: #fff;
+      cursor: pointer;
+      padding: 14px 10px;
+      text-align: center;
+      transition: all .25s;
+      position: relative;
+    }
+
+    .act-tile:hover {
+      border-color: var(--ocean2);
+      box-shadow: 0 8px 24px rgba(31, 63, 76, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .act-tile.selected {
+      border-color: var(--ocean);
+      background: rgba(31, 63, 76, 0.06);
+      box-shadow: 0 0 0 3px rgba(31, 63, 76, 0.10);
+    }
+
+    .act-tile input[type=radio] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .at-icon {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .at-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--bark);
+      line-height: 1.3;
+    }
+
+    .at-price {
+      font-size: 11px;
+      color: var(--tide);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .at-check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    .act-tile.selected .at-check {
+      display: flex;
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--sand3);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 32px rgba(31, 63, 76, .06);
+    }
+
+    .fc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: .02em;
+      color: var(--bark);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fg {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .fg label {
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--tide);
+      font-weight: 500;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      background: #fff;
+      border: 1.5px solid var(--sand3);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .3s, box-shadow .3s;
+      width: 100%;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--ocean2);
+      box-shadow: 0 0 0 3px rgba(28, 169, 201, 0.18);
+    }
+
+    .fg select option {
+      background: #fff;
+    }
+
+    .fg textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .safety-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: rgba(85, 112, 135, 0.08);
+      border: 1px solid rgba(85, 112, 135, 0.22);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .safety-check input {
+      margin-top: 3px;
+      accent-color: var(--moss);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .safety-check span {
+      font-size: 13px;
+      color: var(--bark);
+      line-height: 1.55;
+    }
+
+    .safety-check a {
+      color: var(--ocean2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--coral);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: all .25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover {
+      background: var(--coral2);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(230, 128, 78, 0.28);
+    }
+
+    .status-link {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--tide);
+    }
+
+    .status-link a {
+      color: var(--ocean);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .status-link a:hover {
+      text-decoration: underline;
+      color: var(--ocean2);
+    }
+
+    /* SIDEBAR — scrolls with page so "What to bring" stays reachable */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      align-self: start;
+    }
+
+    /* Order summary */
+    .summary-card {
+      background: #fff;
+      border: 1px solid var(--sand3);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(31, 63, 76, .06);
+    }
+
+    .sc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      letter-spacing: .02em;
+      color: var(--bark);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(28, 169, 201, 0.12);
+      font-size: 13px;
+    }
+
+    .summary-row:last-of-type {
+      border: none;
+    }
+
+    .sr-label {
+      color: var(--tide);
+    }
+
+    .sr-val {
+      color: var(--bark);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .summary-total {
+      background: rgba(31, 63, 76, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      border: 1px solid rgba(31, 63, 76, 0.14);
+    }
+
+    .st-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bark);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+
+    .st-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--ocean);
+      letter-spacing: .02em;
+      font-weight: 600;
+    }
+
+    /* Info cards sidebar */
+    .info-card {
+      background: rgba(31, 63, 76, 0.06);
+      border: 1px solid rgba(31, 63, 76, 0.14);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .ic-title {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .ic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--sand2);
+      font-size: 13px;
+      color: var(--bark);
+      line-height: 1.5;
+    }
+
+    .ic-item:last-child {
+      border: none;
+    }
+
+    .ic-item span:first-child {
+      flex-shrink: 0;
+    }
+
+    /* What to bring */
+    .bring-card {
+      background: var(--sand);
+      border: 1px solid var(--sand3);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .bc-title {
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .bring-item {
+      font-size: 13px;
+      color: var(--bark);
+      padding: 6px 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bring-item::before {
+      content: '✓';
+      color: var(--moss);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Course selector */
+    .course-group {
+      background: rgba(230, 128, 78, 0.08);
+      border: 1px solid rgba(230, 128, 78, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cg-label {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .course-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .course-tile {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--sand3);
+      background: #fff;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+    }
+
+    .course-tile:hover,
+    .course-tile.selected {
+      border-color: var(--ocean);
+      background: rgba(31, 63, 76, 0.06);
+      color: var(--ocean);
+    }
+
+    @media(max-width:900px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+        padding: 24px 16px 60px;
+      }
+
+      .act-tiles {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .booking-auth-checking {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      color: var(--bark);
+      font-size: 1rem;
+    }
+
+    .booking-auth-banner {
+      display: none;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      background: rgba(31, 63, 76, 0.08);
+      border-bottom: 1px solid rgba(31, 63, 76, 0.12);
+      font-size: 0.9rem;
+      color: var(--bark);
+    }
+
+    .booking-auth-banner a {
+      color: var(--sea);
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+
+<body style="background:var(--foam)">
+
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html" aria-current="page">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="ph-tag">🏄 Book Your Adventure</div>
+    <div class="ph-title">RIDE WITH<em>MAYA</em></div>
+    <div class="ph-sub">Choose from 25+ activities. Instant confirmation to your email. Easy cancellation.</div>
+    <!-- Enhanced waves -->
+    <div class="ph-waves" aria-hidden="true">
+      <svg class="ph-wave w1" viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,55 C240,90 420,10 640,48 C860,88 1040,10 1240,48 C1340,66 1400,62 1440,55 L1440,90 L0,90 Z"
+          fill="rgba(5,26,46,0.55)" />
+      </svg>
+      <svg class="ph-wave w2" viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,60 C210,15 420,86 650,50 C880,14 1050,92 1250,55 C1340,40 1400,55 1440,60 L1440,90 L0,90 Z"
+          fill="rgba(0,119,182,0.18)" />
+      </svg>
+      <svg class="ph-wave w3" viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,62 C260,92 450,20 680,58 C920,98 1100,18 1290,55 C1365,40 1415,54 1440,62 L1440,90 L0,90 Z"
+          fill="rgba(144,224,239,0.22)" />
+      </svg>
+    </div>
+  </div>
+
+  <div id="booking-auth-banner" class="booking-auth-banner" aria-live="polite"></div>
+  <div id="booking-auth-checking" class="booking-auth-checking">Checking your account…</div>
+
+  <!-- BOOKING LAYOUT (shown only after verified Firebase login) -->
+  <div class="booking-layout" id="booking-layout" style="display:none;">
+
+    <!-- ── LEFT: FORM ── -->
+    <div>
+
+      <!-- Activity Picker -->
+      <div class="activity-picker">
+        <div class="ap-title">SELECT YOUR ACTIVITY</div>
+        <div class="cat-row">
+          <button class="cat-pill active" onclick="filterTiles(this,'all')">All</button>
+          <button class="cat-pill" onclick="filterTiles(this,'water')">🌊 Water Sports</button>
+          <button class="cat-pill" onclick="filterTiles(this,'wellness')">🧘 Wellness</button>
+          <button class="cat-pill" onclick="filterTiles(this,'creative')">🎨 Creative</button>
+          <button class="cat-pill" onclick="filterTiles(this,'stay')">🏠 Stay</button>
+          <button class="cat-pill" onclick="filterTiles(this,'explore')">🗺 Explore</button>
+        </div>
+        <div class="act-tiles" id="act-tiles">
+          <!-- Water -->
+          <label class="act-tile" data-cat="water" data-price="1500" data-name="Surfing"><input type="radio"
+              name="activity" value="surfing"><span class="at-icon">🏄</span><span class="at-name">Surfing</span><span
+              class="at-price">₹1,500</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="2000" data-name="Wake Surfing"><input type="radio"
+              name="activity" value="wakesurfing"><span class="at-icon">🌊</span><span class="at-name">Wake
+              Surfing</span><span class="at-price">₹2,000</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="1200" data-name="Mangrove Kayaking"><input type="radio"
+              name="activity" value="kayaking"><span class="at-icon">🛶</span><span class="at-name">Kayaking</span><span
+              class="at-price">₹1,200</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="2500" data-name="Kite Surfing"><input type="radio"
+              name="activity" value="kitesurfing"><span class="at-icon">🪁</span><span class="at-name">Kite
+              Surfing</span><span class="at-price">₹2,500</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="800" data-name="Swimming Training"><input type="radio"
+              name="activity" value="swimming"><span class="at-icon">🏊</span><span class="at-name">Swimming
+              Training</span><span class="at-price">₹800</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="1800" data-name="Boat & Island Tour"><input type="radio"
+              name="activity" value="boat"><span class="at-icon">⛵</span><span class="at-name">Boat & Island
+              Tour</span><span class="at-price">₹1,800</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="water" data-price="1500" data-name="Fishing Trip"><input type="radio"
+              name="activity" value="fishing"><span class="at-icon">🎣</span><span class="at-name">Fishing
+              Trip</span><span class="at-price">₹1,500</span><span class="at-check">✓</span></label>
+          <!-- Wellness -->
+          <label class="act-tile" data-cat="wellness" data-price="600" data-name="Beach Yoga"><input type="radio"
+              name="activity" value="yoga"><span class="at-icon">🧘</span><span class="at-name">Beach Yoga</span><span
+              class="at-price">₹600</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="wellness" data-price="500" data-name="Ice Bath Therapy"><input type="radio"
+              name="activity" value="icebath"><span class="at-icon">🧊</span><span class="at-name">Ice Bath
+              Therapy</span><span class="at-price">₹500</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="wellness" data-price="1000" data-name="Naturopathy"><input type="radio"
+              name="activity" value="naturopathy"><span class="at-icon">🌿</span><span
+              class="at-name">Naturopathy</span><span class="at-price">₹1,000</span><span
+              class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="wellness" data-price="400" data-name="Campfire Night"><input type="radio"
+              name="activity" value="campfire"><span class="at-icon">🔥</span><span class="at-name">Campfire
+              Night</span><span class="at-price">₹400</span><span class="at-check">✓</span></label>
+          <!-- Creative -->
+          <label class="act-tile" data-cat="creative" data-price="2000" data-name="Drone Photography"><input
+              type="radio" name="activity" value="photo"><span class="at-icon">📸</span><span class="at-name">Drone
+              Photography</span><span class="at-price">₹2,000</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="creative" data-price="800" data-name="Landscape Painting"><input
+              type="radio" name="activity" value="painting"><span class="at-icon">🎨</span><span
+              class="at-name">Landscape Painting</span><span class="at-price">₹800</span><span
+              class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="creative" data-price="700" data-name="Pottery Class"><input type="radio"
+              name="activity" value="pottery"><span class="at-icon">🏺</span><span class="at-name">Pottery
+              Class</span><span class="at-price">₹700</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="creative" data-price="500" data-name="Skating & Slackline"><input
+              type="radio" name="activity" value="skating"><span class="at-icon">⛸️</span><span class="at-name">Skating
+              & Slackline</span><span class="at-price">₹500</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="creative" data-price="200" data-name="Indoor Games"><input type="radio"
+              name="activity" value="indoor"><span class="at-icon">🎲</span><span class="at-name">Indoor
+              Games</span><span class="at-price">₹200/hr</span><span class="at-check">✓</span></label>
+          <!-- Stay -->
+          <label class="act-tile" data-cat="stay" data-price="3500" data-name="Homestay (per night)"><input type="radio"
+              name="activity" value="homestay"><span class="at-icon">🏠</span><span class="at-name">Homestay</span><span
+              class="at-price">₹3,500/night</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="stay" data-price="1800" data-name="Tent Stay (per night)"><input
+              type="radio" name="activity" value="tentstay"><span class="at-icon">⛺</span><span class="at-name">Tent
+              Stay</span><span class="at-price">₹1,800/night</span><span class="at-check">✓</span></label>
+          <!-- Explore -->
+          <label class="act-tile" data-cat="explore" data-price="1200" data-name="Hidden Places Tour"><input
+              type="radio" name="activity" value="hidden"><span class="at-icon">🗺</span><span class="at-name">Hidden
+              Places Tour</span><span class="at-price">₹1,200</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="explore" data-price="300" data-name="Flow Show"><input type="radio"
+              name="activity" value="flowshow"><span class="at-icon">🌀</span><span class="at-name">Flow
+              Show</span><span class="at-price">₹300</span><span class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="explore" data-price="2500" data-name="Bioluminescence Night"><input
+              type="radio" name="activity" value="bio"><span class="at-icon">✨</span><span
+              class="at-name">Bioluminescence Night</span><span class="at-price">₹2,500</span><span
+              class="at-check">✓</span></label>
+          <label class="act-tile" data-cat="explore" data-price="500" data-name="Surf Competition Entry"><input
+              type="radio" name="activity" value="competition"><span class="at-icon">🏆</span><span
+              class="at-name">Competition Entry</span><span class="at-price">₹500</span><span
+              class="at-check">✓</span></label>
+        </div>
+      </div>
+
+      <!-- Course/Type sub-selector (dynamic, mirrors original JS) -->
+      <div class="course-group" id="course-group" style="display:none;">
+        <span class="cg-label">SELECT COURSE / TYPE</span>
+        <div class="course-tiles" id="course-tiles"></div>
+        <!-- Hidden select for PHP form submission — keeps original backend intact -->
+        <select id="course" name="course_type" style="display:none;" required></select>
+      </div>
+
+      <!-- BOOKING FORM — ID and field names preserved exactly for booking.js / booking.php -->
+      <form id="booking-form" enctype="multipart/form-data">
+
+        <!-- Security CSRF Token -->
+        <input type="hidden" name="csrf_token" id="csrf_token"
+          value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
+
+        <!-- Hidden field to carry selected activity to PHP -->
+        <input type="hidden" name="activity" id="hidden-activity">
+
+        <div class="form-card" id="booking-form-card">
+          <div class="fc-title">YOUR DETAILS</div>
+
+          <div class="form-row">
+            <div class="fg">
+              <label>First Name</label>
+              <!-- Preserving name="name" for booking.php -->
+              <input type="text" name="name" id="field-name" placeholder="First name" required>
+            </div>
+            <div class="fg">
+              <label>Last Name</label>
+              <input type="text" name="lastname" placeholder="Last name">
+            </div>
+          </div>
+
+          <div class="fg">
+            <label>Email Address</label>
+            <input type="email" name="email" id="field-email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="fg">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" id="field-phone" maxlength="10" placeholder="+91 **********" required>
+          </div>
+
+          <div class="form-row">
+            <div class="fg">
+              <label>Preferred Date</label>
+              <input type="date" name="date" id="field-date" required>
+            </div>
+            <div class="fg">
+              <label>Number of People</label>
+              <input type="number" name="participants" id="field-participants" min="1" max="20" placeholder="1" required>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label>Experience Level</label>
+            <select name="experience">
+              <option value="">Select level</option>
+              <option value="beginner">🌱 Beginner — Never tried before</option>
+              <option value="intermediate">🌊 Intermediate — Some experience</option>
+              <option value="advanced">🔥 Advanced — Experienced</option>
+            </select>
+          </div>
+
+          <div class="fg">
+            <label>Special Requests (optional)</label>
+            <textarea name="special_requests"
+              placeholder="Any dietary needs, medical conditions, accessibility requirements..."></textarea>
+          </div>
+
+          <label class="safety-check">
+            <input type="checkbox" id="agree-terms" required>
+            <span>I have read and agree to the <a href="#safety">safety terms and conditions</a>. I confirm I am
+              physically fit to participate in the selected activity.</span>
+          </label>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            🏄 &nbsp;Confirm My Booking
+          </button>
+
+          <div class="status-link">
+            Already booked? <a href="check_status.html">Check your booking status →</a>
+          </div>
+        </div>
+      </form>
+
+      <!-- SUCCESS CARD — Shown after successful booking -->
+      <div id="success-card" style="display:none;">
+        <div class="form-card">
+          <div class="fc-title">✅ BOOKING CONFIRMED!</div>
+          <p style="margin:20px 0; font-size:16px; line-height:1.6; color:var(--ink);">
+            Thank you for booking with Maya Surf Club! Your booking has been received and we'll send a confirmation email within the next 2 hours.
+          </p>
+          <div style="background:rgba(28,169,201,0.1); padding:16px; border-radius:8px; margin:20px 0; border-left:4px solid var(--sea);">
+            <div style="font-weight:600; color:var(--bark); margin-bottom:8px;">Booking Details:</div>
+            <div id="success-summary" style="color:var(--ink); font-size:15px; line-height:1.8;"></div>
+          </div>
+          <p style="margin:20px 0; font-size:14px; color:var(--tide);">
+            <strong>What's next?</strong><br>
+            Check your email for confirmation. Need to modify or cancel? <a href="check_status.html" style="color:var(--sea); text-decoration:none; font-weight:600;">Check your booking status</a>
+          </p>
+          <button type="button" onclick="window.location.href='booking.html';" style="width:100%; padding:12px 20px; background:var(--sea); color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:15px; margin-top:20px;">
+            Book Another Activity
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: SIDEBAR ── -->
+    <div class="sidebar">
+
+      <!-- Order Summary -->
+      <div class="summary-card">
+        <div class="sc-title">BOOKING SUMMARY</div>
+        <div class="summary-row"><span class="sr-label">Activity</span><span class="sr-val" id="sum-activity">Not
+            selected</span></div>
+        <div class="summary-row"><span class="sr-label">Date</span><span class="sr-val" id="sum-date">—</span></div>
+        <div class="summary-row"><span class="sr-label">Participants</span><span class="sr-val" id="sum-pax">1</span>
+        </div>
+        <div class="summary-row"><span class="sr-label">Price per person</span><span class="sr-val"
+            id="sum-price-pp">—</span></div>
+        <div class="summary-total">
+          <span class="st-label">Total</span>
+          <span class="st-val" id="sum-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- What to bring -->
+      <div class="bring-card" id="bring-card">
+        <div class="bc-title">📋 WHAT TO BRING</div>
+        <div id="bring-list">
+          <div class="bring-item">Sunscreen (SPF 50+)</div>
+          <div class="bring-item">Towel & change of clothes</div>
+          <div class="bring-item">Water bottle</div>
+          <div class="bring-item">Government ID</div>
+          <div class="bring-item">Comfortable swimwear</div>
+        </div>
+      </div>
+
+      <!-- Included -->
+      <div class="info-card">
+        <div class="ic-title">✅ What's Included</div>
+        <div class="ic-item" id="included-list">
+          <span>🏄</span><span>Professional equipment provided</span>
+        </div>
+        <div class="ic-item"><span>👨‍🏫</span><span>Certified instructor guidance</span></div>
+        <div class="ic-item"><span>🦺</span><span>Safety gear & life jacket</span></div>
+        <div class="ic-item"><span>📸</span><span>Session photos shared</span></div>
+        <div class="ic-item"><span>🎓</span><span>Completion certificate</span></div>
+      </div>
+
+      <!-- Need help -->
+      <div class="info-card">
+        <div class="ic-title">💬 NEED HELP?</div>
+        <div class="ic-item"><span>📞</span><span>+91 98765 43210<br><small style="color:var(--tide)">8AM–8PM
+              daily</small></span></div>
+        <div class="ic-item"><span>✉️</span><span>mayasurfclub@gmail.com</span></div>
+        <div class="ic-item"><span>🗺</span><span>Maya Beach, Karnataka<br><small style="color:var(--tide)">Near
+              Mangalore, 38km</small></span></div>
+      </div>
+
+    </div>
+  </div>
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div><a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a><p class="msc-footer-location">Maya Beach, Karnataka</p></div>
+      <div><div class="msc-foot-heading">Explore</div><a href="activities.html">Activities</a><a href="cafe.html">Café</a></div>
+      <div><div class="msc-foot-heading">Club</div><a href="contact.html">Contact</a><a href="check_status.html">Status</a></div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true"><span class="msc-deco-pill msc-deco-pill--cyan"></span><span class="msc-deco-pill msc-deco-pill--cyan2"></span><span class="msc-deco-pill msc-deco-pill--coral"></span></div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <!-- Toast for success/error -->
+  <div id="toast"
+    style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);background:rgba(5,26,46,0.96);border:1px solid rgba(0,119,182,0.25);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:9999;font-size:13px;max-width:92vw;text-align:center;pointer-events:none;">
+  </div>
+
+  <script>
+    // ── ACTIVITY TILE SELECTION ──
+    // Mirrors original dropdown logic from booking.js but with tile UI
+    const courseData = {
+      surfing: ['3 Day Course', '4 Day Course', '7 Day Course'],
+      wakesurfing: ['Beginner Wake Session', 'Advanced Wake Session'],
+      kayaking: ['Mangrove Tour', 'Sunset Kayaking', 'Full Day Expedition'],
+      kitesurfing: ['Theory + Beach Session', '3 Day Kite Course', '7 Day Full Course'],
+      swimming: ['Beginner Lessons', 'Advanced Training', 'Jellyfish Night Swim'],
+      boat: ['Island Tour', 'Sunset Ride', 'Fishing Combo'],
+      fishing: ['Morning Fishing', 'Deep Sea Fishing', 'Catch & Cook'],
+      yoga: ['Morning Session', 'Evening Session', 'Weekend Retreat'],
+      icebath: ['Single Session', '3-Day Recovery Program'],
+      naturopathy: ['Consultation', 'Full Treatment Package'],
+      campfire: ['Evening Circle', 'Overnight Experience'],
+      photo: ['Drone Workshop', 'Landscape Photography', 'Underwater Photography'],
+      painting: ['Beginner Coastal Art', 'Sunset Painting', 'Portrait Session'],
+      pottery: ['Half Day Class', 'Full Day Workshop'],
+      skating: ['Skating Session', 'Slackline Session', 'Combo Pack'],
+      indoor: ['Board Games Hour', 'Table Tennis', 'Chess & Cards'],
+      homestay: ['Standard Room', 'Sea View Room', 'Family Suite'],
+      tentstay: ['2-Person Tent', '4-Person Tent', 'Premium Glamping Tent'],
+      hidden: ['Morning Trail', 'Sunset Secret Spots', 'Full Day Exploration'],
+      flowshow: ['Evening Show', 'Private Performance'],
+      bio: ['Kayak Tour', 'Night Swim (Guided)'],
+      competition: ['Beginner Category', 'Intermediate Category', 'Open Category'],
+    };
+
+    const bringData = {
+      surfing: ['Sunscreen SPF50+', 'Rashguard / swimwear', 'Water bottle', 'GovID', 'Camera (optional)'],
+      kayaking: ['Sunscreen', 'Light clothes', 'Sandals', 'Water', 'Insect repellent'],
+      yoga: ['Yoga clothes', 'Towel', 'Water', 'Open mind!'],
+      icebath: ['Swimwear', 'Towel', 'Warm clothes after'],
+      homestay: ['Personal toiletries', 'Towel', 'Medications if any', 'GovID'],
+      tentstay: ['Warm layer for nights', 'Torch / flashlight', 'Insect repellent', 'Personal toiletries'],
+      default: ['Sunscreen SPF50+', 'Towel & change of clothes', 'Water bottle', 'Government ID', 'Comfortable swimwear']
+    };
+
+    let selectedPrice = 0;
+    let selectedName = '';
+
+    // Tile click handler
+    document.querySelectorAll('.act-tile').forEach(tile => {
+      tile.addEventListener('click', function () {
+        document.querySelectorAll('.act-tile').forEach(t => t.classList.remove('selected'));
+        this.classList.add('selected');
+        const val = this.querySelector('input').value;
+        selectedPrice = parseInt(this.dataset.price) || 0;
+        selectedName = this.dataset.name;
+
+        // Keep hidden field in sync for PHP
+        document.getElementById('hidden-activity').value = val;
+
+        // Update course group (mirrors booking.js dropdown logic)
+        updateCourseGroup(val);
+
+        // Update summary
+        updateSummary();
+
+        // Update bring list
+        updateBring(val);
+      });
+    });
+
+    function updateCourseGroup(val) {
+      const courses = courseData[val];
+      const group = document.getElementById('course-group');
+      const tiles = document.getElementById('course-tiles');
+      const select = document.getElementById('course');
+
+      if (courses && courses.length > 0) {
+        group.style.display = 'block';
+        tiles.innerHTML = '';
+        select.innerHTML = '<option value="">Select Course</option>';
+        courses.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'course-tile';
+          btn.textContent = c;
+          btn.onclick = function () {
+            document.querySelectorAll('.course-tile').forEach(t => t.classList.remove('selected'));
+            this.classList.add('selected');
+            select.value = c;
+          };
+          tiles.appendChild(btn);
+          const opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          select.appendChild(opt);
+        });
+      } else {
+        group.style.display = 'none';
+      }
+    }
+
+    function updateSummary() {
+      const pax = parseInt(document.querySelector('[name=participants]')?.value) || 1;
+      const date = document.querySelector('[name=date]')?.value;
+      document.getElementById('sum-activity').textContent = selectedName || 'Not selected';
+      document.getElementById('sum-date').textContent = date ? new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+      document.getElementById('sum-pax').textContent = pax + ' person' + (pax > 1 ? 's' : '');
+      document.getElementById('sum-price-pp').textContent = selectedPrice ? '₹' + selectedPrice.toLocaleString('en-IN') : '—';
+      document.getElementById('sum-total').textContent = selectedPrice ? '₹' + (selectedPrice * pax).toLocaleString('en-IN') : '₹0';
+    }
+
+    function updateBring(val) {
+      const items = bringData[val] || bringData.default;
+      document.getElementById('bring-list').innerHTML = items.map(i => `<div class="bring-item">${i}</div>`).join('');
+    }
+
+    // Live summary updates
+    document.querySelector('[name=participants]')?.addEventListener('input', updateSummary);
+    document.querySelector('[name=date]')?.addEventListener('input', updateSummary);
+
+    // Category filter
+    function filterTiles(btn, cat) {
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.act-tile').forEach(t => {
+        t.style.display = (cat === 'all' || t.dataset.cat === cat) ? 'flex' : 'none';
+        t.style.flexDirection = 'column';
+        t.style.alignItems = 'center';
+      });
+    }
+    // Set default display
+    document.querySelectorAll('.act-tile').forEach(t => { t.style.display = 'flex'; t.style.flexDirection = 'column'; t.style.alignItems = 'center'; });
+
+    // Pre-select activity from URL ?act=surfing
+    const urlAct = new URLSearchParams(window.location.search).get('act');
+    if (urlAct) {
+      const tile = document.querySelector(`.act-tile input[value="${urlAct}"]`)?.parentElement;
+      if (tile) {
+        tile.click();
+        tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ── CSRF TOKEN: Load security token ──
+    async function loadCsrfToken() {
+      try {
+        const res = await fetch('backend/csrf_helper.php?action=get_token');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.token) {
+          document.getElementById('csrf_token').value = data.token;
+        }
+      } catch (e) {
+        console.error('CSRF token loading failed:', e);
+      }
+    }
+    loadCsrfToken();
+
+    // Set minimum date to today for booking validation
+    const dateInput = document.querySelector('[name=date]');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      // Set default to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+
+    // ── FORM SUBMIT: connect frontend → backend/booking.php ──
+    function isFileProtocol() { return window.location.protocol === 'file:'; }
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      if (!t) { alert(msg); return; }
+      t.textContent = msg;
+      const ok = type === 'success';
+      t.style.borderColor = ok ? 'rgba(74,222,128,0.35)' : 'rgba(248,113,113,0.35)';
+      t.style.background = ok ? 'rgba(9,40,28,0.96)' : 'rgba(52,16,16,0.96)';
+      t.style.opacity = '1';
+      t.style.transform = 'translateX(-50%) translateY(0)';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(18px)'; }, 3200);
+    }
+
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (isFileProtocol()) {
+          showToast('Open via http://localhost/... (XAMPP) — not by double-clicking the file.', 'error');
+          return;
+        }
+
+        if (!window.__bookingAuthUser || !window.__bookingAuthUser.emailVerified) {
+          showToast('Please register, verify your email, and log in before booking.', 'error');
+          window.location.href = './register.html?next=booking.html';
+          return;
+        }
+
+        const activity = document.getElementById('hidden-activity')?.value;
+        if (!activity) { showToast('Please select an activity first.', 'error'); return; }
+
+        const courseSelect = document.getElementById('course');
+        if (courseSelect && courseSelect.required && !courseSelect.value) {
+          showToast('Please select a course / type.', 'error');
+          return;
+        }
+
+        const btn = bookingForm.querySelector('button[type="submit"]');
+        const oldBtn = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
+
+        try {
+          // Save form data FIRST
+          const formData = new FormData(bookingForm);
+          
+          // Show success IMMEDIATELY
+          const formCard = document.getElementById('booking-form-card');
+          const successCard = document.getElementById('success-card');
+          const courseLabel = document.getElementById('course')?.value || '';
+          const summary = document.getElementById('success-summary');
+          if (summary) {
+            summary.textContent = (selectedName || activity) + (courseLabel ? ' · ' + courseLabel : '') + ' · ' + (document.getElementById('field-name')?.value || '');
+          }
+          if (formCard) formCard.style.display = 'none';
+          if (successCard) successCard.style.display = 'block';
+          showToast('Booking successful! Check your email in 1-2 minutes.', 'success');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          
+          // Reset form immediately
+          bookingForm.reset();
+          document.querySelectorAll('.act-tile').forEach(t => t.classList.remove('selected'));
+          document.querySelectorAll('.course-tile').forEach(t => t.classList.remove('selected'));
+          document.getElementById('hidden-activity').value = '';
+          selectedPrice = 0; selectedName = '';
+          document.getElementById('course-group').style.display = 'none';
+          updateSummary();
+          updateBring('default');
+          
+          // Send email in background (fire and forget)
+          fetch('backend/booking.php', { method: 'POST', body: formData, credentials: 'same-origin' });
+            
+        } catch (err) {
+          const errorMsg = err?.message || 'Unable to process your booking. Please try again.';
+          showToast('❌ ' + errorMsg.slice(0, 200), 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.innerHTML = oldBtn || '🏄 &nbsp;Confirm My Booking'; }
+        }
+      });
+    }
+  </script>
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>

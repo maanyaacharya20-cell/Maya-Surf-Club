@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register — Maya Surf Club</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="maya-theme.css" />
+  <link rel="stylesheet" href="register.css" />
+</head>
+
+<body class="auth-body">
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html" aria-current="page">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <main class="auth-split auth-split-reg">
+    <aside class="auth-visual auth-visual-reg" aria-hidden="true">
+      <div class="auth-visual-overlay"></div>
+    </aside>
+    <aside class="auth-panel">
+      <div class="auth-card">
+        <h1 class="auth-title">Join the club</h1>
+        <p class="auth-sub" id="reg-sub">Create an account to book activities. We will send a verification link to your email.</p>
+        <div id="reg-error" class="auth-message auth-message--error" hidden role="alert"></div>
+        <div id="reg-done" class="reg-done" hidden aria-live="polite">
+          <p id="reg-done-text" class="reg-done-text"></p>
+          <button type="button" id="reg-go-login" class="auth-submit">I've verified my email — Go to Login</button>
+        </div>
+        <form id="regform" novalidate action="#" method="post">
+          <input type="hidden" name="csrf_token" id="csrf_token_register">
+          <div class="auth-field">
+            <label for="userid">Display name</label>
+            <input type="text" name="userid" id="userid" placeholder="How we should greet you"
+              autocomplete="username" />
+          </div>
+          <div class="auth-field">
+            <label for="useremail">Email</label>
+            <input type="email" name="email" id="useremail" placeholder="you@example.com" autocomplete="email"
+              required />
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" placeholder="Min. 6 characters"
+              autocomplete="new-password" required />
+          </div>
+          <div class="auth-field">
+            <label for="cpass">Confirm password</label>
+            <input type="password" name="confirmPassword" id="cpass" placeholder="Repeat password"
+              autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="auth-submit">Register</button>
+        </form>
+        <p class="auth-foot" id="reg-foot">After you verify via email, you will reach the login page from that link.</p>
+      </div>
+    </aside>
+  </main>
+  <script>
+    document.getElementById('regform')?.addEventListener('submit', function (e) { e.preventDefault(); });
+  </script>
+  <script src="./register.js" type="module"></script>
+  <script>
+    (function() {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>

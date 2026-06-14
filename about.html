@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    /* ── page background ── */
+    body.about-page { background: var(--foam); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(300px, 40vh, 480px);
+      padding: 5rem 1.5rem 2.25rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .msc-page-hero.about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(7,35,60,.78), rgba(18,58,86,.26)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      z-index: -2;
+    }
+
+    .msc-page-hero.about-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .msc-page-hero.about-hero .msc-eyebrow {
+      color: rgba(255,255,255,.95);
+      letter-spacing: .18em;
+      margin-bottom: 1rem;
+    }
+
+    .msc-page-hero.about-hero .msc-page-title {
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .msc-page-hero.about-hero .msc-page-title em { color: var(--coral2); }
+
+    .msc-page-hero.about-hero .msc-page-lead {
+      max-width: 620px;
+      color: rgba(255,255,255,.85);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* decorative shapes removed */
+    .hero-shapes { display: none; }
+
+    /* ============================================================
+       HERO WAVE FOOTER
+    ============================================================ */
+    .msc-hero-waves { position: relative; margin-top: -1px; line-height: 0; }
+    .msc-hero-waves svg { display: block; width: 100%; }
+    .w-cream { fill: var(--foam, #fdf6ee); }
+    .w-gold  { fill: #f0c060; opacity: .6; }
+    .w-turq  { fill: rgba(28,169,201,.5); }
+    .w-deep  { fill: rgba(7,35,60,.85); }
+
+    /* ============================================================
+       WRAP
+    ============================================================ */
+    .msc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .msc-wrap--wide { max-width: 1300px; }
+
+    /* ============================================================
+       ABOUT SPLIT — WHO WE ARE
+    ============================================================ */
+    .about-section { padding: 3.5rem 0 2rem; position: relative; }
+
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      align-items: start;
+    }
+
+    /* section label + title row */
+    .about-heading-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: .8rem;
+      flex-wrap: wrap;
+    }
+    .about-heading-hero .section-label {
+      color: var(--coral2);
+      letter-spacing: .18em;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .about-section .msc-section-title { margin-bottom: .75rem; }
+    .msc-section-title em { color: var(--turq, #1ca9c9); font-style: italic; }
+
+    /* wave squiggle next to title */
+    .title-squiggle { font-size: 1rem; opacity: .65; margin-left: .4rem; }
+
+    .about-section .msc-lead {
+      max-width: 680px;
+      margin-top: 1.2rem;
+      color: rgba(31,41,55,.72);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    /* panel cards */
+    .hero-panel {
+      background: #fff;
+      border-radius: 28px;
+      border: 1px solid rgba(28,169,201,.12);
+      padding: 2rem;
+      box-shadow: 0 28px 72px rgba(16,34,45,.12);
+      display: grid;
+      gap: 1.5rem;
+      max-width: 720px;
+    }
+
+    .hero-panel-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.8rem 1.8rem 1.4rem;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(28,169,201,.14);
+      box-shadow: 0 18px 44px rgba(16,34,45,.08);
+    }
+    .hero-panel-card.accent-bottom { border-bottom: 3px solid rgba(255,122,89,.35); }
+
+    .hero-panel-card .card-icon {
+      width: 60px; height: 60px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, rgba(28,169,201,.18), rgba(255,122,89,.20));
+      color: var(--bark);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.75);
+    }
+
+    .hero-panel-card h3 { margin-bottom: .35rem; font-size: 1.15rem; color: var(--bark); }
+    .hero-panel-card p,
+    .hero-panel-card li { color: rgba(31,41,55,.74); line-height: 1.75; font-size: .97rem; }
+    .hero-panel-card ul { margin-left: 1rem; margin-top: .8rem; list-style: disc; }
+
+    /* right image panel */
+    .hero-image-panel {
+      position: relative;
+      border-radius: 30px;
+      overflow: visible;       /* let deco + plant overflow */
+      min-height: 380px;
+      align-self: center;
+    }
+
+    .hero-image-panel .about-img {
+      width: 100%;
+      min-height: 380px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(16,34,45,.16);
+      border: 1px solid rgba(255,255,255,.25);
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    }
+
+    /* floating circles top-right of image */
+    .img-bubbles { position: absolute; top: -18px; right: -24px; pointer-events: none; z-index: 4; }
+    .img-bubbles .ib1 {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 2px solid rgba(28,169,201,.4);
+      position: absolute; top: 0; right: 0;
+    }
+    .img-bubbles .ib2 {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(28,169,201,.25);
+      position: absolute; top: 10px; right: 62px;
+    }
+    .img-bubbles .ib3 {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: rgba(28,169,201,.4);
+      position: absolute; top: 42px; right: 18px;
+    }
+
+    /* tropical plant SVG bottom-right of image */
+    .tropical-plant {
+      position: absolute;
+      bottom: -28px;
+      right: -18px;
+      width: 155px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ============================================================
+       WAVE SEPARATOR
+    ============================================================ */
+    .wave-separator { position: relative; height: 72px; margin: 1.5rem 0 0; overflow: hidden; }
+    .wave-separator svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
+
+    /* ============================================================
+       VALUES
+    ============================================================ */
+    .about-values { padding: 2rem 0 3rem; }
+
+    .msc-section-head {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: .4rem;
+    }
+    .msc-section-head .msc-section-title { margin-bottom: 0; }
+    .msc-section-icon { font-size: 1.3rem; }
+
+    .values-sub {
+      color: rgba(31,41,55,.52);
+      font-size: .93rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    /* orange filled cards — matching reference */
+    .value-card {
+      background: #c97b3a;
+      border-radius: 22px;
+      padding: 2rem 1.4rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: .9rem;
+      box-shadow: 0 16px 40px rgba(180,90,30,.22);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .value-card:hover { transform: translateY(-4px); box-shadow: 0 24px 54px rgba(180,90,30,.28); }
+
+    .value-icon {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.2);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .value-card h4 { font-size: 1rem; font-weight: 600; color: #fff; }
+    .value-card p  { font-size: .9rem; color: rgba(255,255,255,.85); line-height: 1.65; }
+
+    /* ============================================================
+       COASTAL SCENE — page-end transition
+    ============================================================ */
+    .msc-page-end {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      margin-top: .5rem;
+      isolation: isolate;
+    }
+
+    .coastal-waves-svg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    .coastal-illus {
+      position: absolute;
+      bottom: 28px;
+      right: 9%;
+      display: flex;
+      align-items: flex-end;
+      gap: .2rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .ci-palm     { font-size: 2.8rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
+    .ci-palm--sm { font-size: 2rem; }
+    .ci-hut      { font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.15)); }
+
+    .coastal-birds {
+      position: absolute;
+      top: 18px; right: 22%;
+      color: rgba(7,35,60,.38);
+      font-size: .95rem;
+      letter-spacing: .5rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ============================================================
+       CTA SECTION
+    ============================================================ */
+    .cta-section {
+      position: relative;
+      padding: 4.5rem 2rem 4rem;
+      text-align: center;
+      background: var(--foam, #fdf6ee);
+      overflow: hidden;        /* clips plant + sun inside this box */
+      isolation: isolate;      /* new stacking context — nothing leaks out */
+    }
+
+    /* cta decorations removed */
+    .cta-plant-left, .cta-sun-right, .cta-spark, .cta-birds { display: none; }
+
+    .cta-section h2 {
+      position: relative; z-index: 1;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--bark);
+      margin-bottom: .65rem;
+    }
+    .cta-section p {
+      position: relative; z-index: 1;
+      color: rgba(31,41,55,.62);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .cta-button {
+      position: relative; z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--coral2);
+      color: #fff;
+      font-weight: 600;
+      font-size: .97rem;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 12px 32px rgba(232,112,58,.3);
+      transition: background .2s, transform .2s;
+      text-decoration: none;
+    }
+    .cta-button:hover { background: var(--coral); transform: translateY(-2px); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 980px) {
+      .about-split { grid-template-columns: 1fr; }
+      .hero-image-panel .about-img { min-height: 320px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .msc-page-hero.about-hero { min-height: 560px; padding: 5rem 1rem 2.5rem; }
+      .hero-panel { padding: 1.5rem; }
+      .hero-panel-card { padding: 1.3rem; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="about-page">
+
+  <!-- ============================================================
+       ORIGINAL NAV — UNTOUCHED
+  ============================================================ -->
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle"
+        onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="msc-page-hero about-hero msc-page-hero--tall">
+    <!-- decorative shapes -->
+    <div class="hero-shapes" aria-hidden="true">
+      <div class="shape shape-pill"></div>
+      <div class="shape shape-dot"></div>
+      <div class="shape shape-square"></div>
+      <div class="shape shape-circle"></div>
+      <div class="shape bubble"></div>
+    </div>
+
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Our story</p>
+      <h1 class="msc-page-title">About <em>Maya</em></h1>
+      <p class="msc-page-lead">Ride the waves, embrace the ocean, and discover your surfing spirit — a slow, salt-kissed community on the Mulki coast.</p>
+    </div>
+  </section>
+
+  <!-- hero → body wave transition -->
+  <div class="msc-hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z"/>
+      <path class="w-gold"  d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z"/>
+      <path class="w-turq"  d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 1440,60 L1440,118 L0,118Z"/>
+      <path class="w-deep"  d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       MAIN BODY
+  ============================================================ -->
+  <main class="msc-wrap msc-wrap--wide">
+
+    <!-- WHO WE ARE -->
+    <section class="about-section">
+      <div class="about-split">
+
+        <!-- Left column -->
+        <div>
+          <div class="about-heading-hero">
+            <span class="section-label">Our story</span>
+          </div>
+          <h2 class="msc-section-title">Who we <em>are</em><span class="title-squiggle">〰</span></h2>
+          <p class="msc-lead">Maya Surf Club is a community of ocean lovers dedicated to teaching, inspiring, and connecting surfers of all levels. Whether you are catching your first foamy or chasing cleaner lines, our team is beside you.</p>
+
+          <div class="hero-panel">
+            <div class="hero-panel-card">
+              <div class="card-icon">🎯</div>
+              <div>
+                <h3>Our mission</h3>
+                <p>Share the joy of surfing with everyone — a safe, supportive space to learn, grow, and belong to a thriving surf family.</p>
+              </div>
+            </div>
+            <div class="hero-panel-card accent-bottom">
+              <div class="card-icon">🤙</div>
+              <div>
+                <h3>Why choose us</h3>
+                <ul>
+                  <li>Certified, friendly instructors</li>
+                  <li>Quality equipment &amp; calm learning zones</li>
+                  <li>Courses for every age</li>
+                  <li>Honest beach-town vibes — slow days, real people</li>
+                  <li>Gateway to temples, river mouths &amp; vintage coastal towns</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: image + decorations -->
+        <div class="hero-image-panel">
+          <!-- floating circles -->
+          <div class="img-bubbles" aria-hidden="true">
+            <div class="ib1"></div>
+            <div class="ib2"></div>
+            <div class="ib3"></div>
+          </div>
+
+          <!-- beach photo -->
+          <div class="about-img" role="img" aria-label="Sunset beach with palm trees"></div>
+
+          <!-- tropical plant illustration -->
+          <svg class="tropical-plant" viewBox="0 0 160 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="58"  cy="148" rx="16" ry="58" fill="rgba(28,169,201,.72)"  transform="rotate(-32 58 148)"/>
+            <ellipse cx="78"  cy="152" rx="14" ry="52" fill="rgba(28,169,201,.58)"  transform="rotate(0 78 152)"/>
+            <ellipse cx="98"  cy="148" rx="15" ry="56" fill="rgba(28,169,201,.68)"  transform="rotate(26 98 148)"/>
+            <ellipse cx="44"  cy="156" rx="11" ry="42" fill="rgba(0,210,225,.48)"   transform="rotate(-52 44 156)"/>
+            <ellipse cx="118" cy="150" rx="9"  ry="40" fill="rgba(240,192,96,.68)"  transform="rotate(36 118 150)"/>
+            <ellipse cx="128" cy="158" rx="7"  ry="32" fill="rgba(232,112,58,.48)"  transform="rotate(46 128 158)"/>
+            <line x1="78" y1="185" x2="78" y2="125" stroke="rgba(28,100,80,.35)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- thin wave separator -->
+    <div class="wave-separator" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,44 C180,24 360,64 540,44 C720,24 900,60 1080,44 C1260,28 1440,52 1440,52 L1440,100 L0,100Z" fill="rgba(28,169,201,.26)"/>
+        <path d="M0,50 C240,36 480,72 720,52 C960,32 1200,68 1440,48 L1440,100 L0,100Z" fill="var(--foam)" opacity=".95"/>
+      </svg>
+    </div>
+
+    <!-- OUR VALUES -->
+    <section class="about-section about-values">
+      <div class="msc-section-head">
+        <h2 class="msc-section-title">Our <em>values</em></h2>
+        <span class="msc-section-icon" aria-hidden="true">🌿</span>
+      </div>
+      <p class="values-sub">What drives us every day</p>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌊</div>
+          <h4>Ocean Respect</h4>
+          <p>We honor the sea and teach sustainable practices to protect our home.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Community</h4>
+          <p>Everyone belongs here — beginner or pro, we grow together.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✨</div>
+          <h4>Excellence</h4>
+          <p>Top-tier instruction and safety standards, every single day.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌅</div>
+          <h4>Mindfulness</h4>
+          <p>Surfing is meditation — we help you find your flow.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       COASTAL SCENE (page-end illustration)
+  ============================================================ -->
+  <div class="msc-page-end" aria-hidden="true">
+    <svg class="coastal-waves-svg" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,120 1080,70 C1260,48 1380,60 1440,55 L1440,180 L0,180Z" fill="rgba(28,169,201,.32)"/>
+      <path d="M0,100 C300,58 620,130 920,88 C1100,62 1300,78 1440,73 L1440,180 L0,180Z" fill="rgba(28,169,201,.52)"/>
+      <path d="M0,122 C240,92 480,142 720,118 C960,92 1200,122 1440,108 L1440,180 L0,180Z" fill="#1a4a60"/>
+    </svg>
+    <div class="coastal-birds">^ ^ ^</div>
+    <div class="coastal-illus">
+      <span class="ci-palm ci-palm--sm">🌴</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-hut">🏠</span>
+      <span class="ci-palm">🌴</span>
+      <span class="ci-palm ci-palm--sm">🌴</span>
+    </div>
+  </div>
+
+
+
+  <!-- ============================================================
+       ORIGINAL FOOTER — UNTOUCHED
+  ============================================================ -->
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div>
+        <a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a>
+        <p class="msc-footer-tagline">Thank you for being here.</p>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Explore</div>
+        <a href="booking.html">Book</a>
+        <a href="activities.html">Activities</a>
+        <a href="cafe.html">Café</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Club</div>
+        <a href="contact.html">Contact</a>
+        <a href="career.php">Careers</a>
+        <a href="certificate.html">Certificate</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true">
+      <span class="msc-deco-pill msc-deco-pill--cyan"></span>
+      <span class="msc-deco-pill msc-deco-pill--cyan2"></span>
+      <span class="msc-deco-pill msc-deco-pill--coral"></span>
+    </div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi  = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+
+</body>
+</html>

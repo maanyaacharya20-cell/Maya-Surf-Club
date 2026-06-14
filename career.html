@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers &amp; Volunteering — Maya Surf Club</title>
+  <link rel="stylesheet" href="maya-theme.css" />
+  <style>
+    .career-form {
+      max-width: 560px;
+      margin-top: 1.5rem;
+      padding: 2.25rem;
+      border-left: 4px solid var(--coral2);
+    }
+
+    .career-layout {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .career-visual {
+      border-radius: var(--card-r);
+      min-height: 420px;
+      background: url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=900&q=80') center/cover;
+      box-shadow: 0 24px 56px rgba(10, 37, 51, 0.14);
+    }
+
+    /* HERO layout like About page */
+    .msc-page-hero.about-hero {
+      position: relative;
+      min-height: clamp(300px, 40vh, 480px);
+      padding: 5rem 1.5rem 2.25rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .msc-page-hero.about-hero .msc-page-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0;
+      /* removes auto centering */
+      text-align: left;
+      /* aligns text left */
+    }
+
+    .msc-page-hero.about-hero .msc-eyebrow,
+    .msc-page-hero.about-hero .msc-page-title,
+    .msc-page-hero.about-hero .msc-page-lead {
+      text-align: left;
+    }
+
+    @media (max-width: 860px) {
+      .career-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .career-visual {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="msc-header">
+    <nav class="msc-nav" id="mscNav">
+      <a href="hopa.html" class="msc-logo">Maya <em>Surf</em> Club</a>
+      <button type="button" class="msc-nav-toggle" onclick="document.getElementById('mscNav').classList.toggle('open')"
+        aria-label="Menu">☰</button>
+      <ul class="msc-nav-links">
+        <li><a href="hopa.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="booking.html">Book</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="cafe.html">Café</a></li>
+        <li><a href="blog.php">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="career.php" aria-current="page">Careers</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="check_status.html">Status</a></li>
+        <li><a href="login.html" id="authLink">Login</a></li>
+        <li id="joinLi"><a href="register.html">Join</a></li>
+      </ul>
+      <a href="booking.html" class="msc-nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <section class="msc-page-hero msc-page-hero--tall">
+    <div class="msc-page-hero-inner">
+      <p class="msc-eyebrow">Join the crew</p>
+      <h1 class="msc-page-title">Careers &amp; <em>volunteering</em></h1>
+      <p class="msc-page-lead">Instructors, photographers, yoga guides, café energy — if the ocean is your office, we
+        would love to hear from you.</p>
+    </div>
+  </section>
+  <div class="msc-hero-waves"><svg viewBox="0 0 1440 118" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path class="w-cream" d="M0,100 L1440,100 L1440,118 L0,118Z" />
+      <path class="w-gold" d="M0,84 C480,96 920,68 1440,80 L1440,118 L0,118Z" />
+      <path class="w-turq" d="M0,72 C320,50 680,86 1040,64 C1280,50 1440,60 L1440,118 L0,118Z" />
+      <path class="w-deep" d="M0,44 C280,18 560,62 820,40 C1080,16 1320,34 1440,30 L1440,118 L0,118Z" />
+    </svg></div>
+
+  <main class="msc-wrap msc-wrap--wide">
+    <h2 class="msc-section-title">Apply <em>online</em></h2>
+    <p class="msc-lead">Upload a PDF resume. We respond to shortlisted profiles by email — same backend endpoint as
+      before.</p>
+
+    <div class="career-layout">
+      <form class="career-form msc-dash-card" id="careerForm" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="" />
+        <div class="msc-field">
+          <label>Name</label>
+          <input class="msc-input" type="text" name="name" placeholder="Your name" required />
+        </div>
+        <div class="msc-field">
+          <label>Email</label>
+          <input class="msc-input" type="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="msc-field">
+          <label>Phone</label>
+          <input class="msc-input" type="tel" name="phone" placeholder="+91 …" maxlength="10" pattern="[0-9]{10}"
+            inputmode="numeric" required />
+        </div>
+        <div class="msc-field">
+          <label>Role</label>
+          <select class="msc-select" name="role" required>
+            <option value="">Select role</option>
+            <option>Surf Instructor</option>
+            <option>Volunteer</option>
+            <option>Photographer</option>
+            <option>Yoga Trainer</option>
+          </select>
+        </div>
+        <div class="msc-field">
+          <label>Why Maya?</label>
+          <textarea class="msc-textarea" name="message"
+            placeholder="Tell us what you bring and what you want to learn"></textarea>
+        </div>
+        <div class="msc-field">
+          <label>Resume (PDF)</label>
+          <input type="file" name="resume" accept=".pdf,application/pdf" required />
+        </div>
+        <button type="submit" class="msc-btn" style="width:100%; margin-top:.5rem">Apply now</button>
+      </form>
+      <div class="career-visual" role="img" aria-label="Coastal surf scene"></div>
+    </div>
+  </main>
+  <footer class="msc-footer">
+    <div class="msc-footer-inner">
+      <div><a class="msc-footer-brand" href="hopa.html">Maya <em>Surf</em> Club</a></div>
+      <div>
+        <div class="msc-foot-heading">Club</div><a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <div class="msc-foot-heading">Explore</div><a href="booking.html">Book</a><a href="about.html">About</a>
+      </div>
+    </div>
+    <div class="msc-footer-deco" aria-hidden="true"><span class="msc-deco-pill msc-deco-pill--cyan"></span><span
+        class="msc-deco-pill msc-deco-pill--cyan2"></span><span class="msc-deco-pill msc-deco-pill--coral"></span></div>
+    <div class="msc-footer-copy">© 2026 Maya Surf Club</div>
+  </footer>
+  <div id="careerToast"
+    style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);border:1px solid rgba(0,0,0,0.12);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:9999;font-size:13px;max-width:92vw;text-align:center;pointer-events:none;">
+  </div>
+  <script src="career.js"></script>
+  <script>
+    (function () {
+      try {
+        import('./FIREBASE.js').then(({ _auth }) => {
+          import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js').then(({ signOut }) => {
+            setTimeout(() => {
+              _auth.onAuthStateChanged((user) => {
+                const authLink = document.getElementById('authLink');
+                const joinLi = document.getElementById('joinLi');
+                if (user) {
+                  if (authLink) { authLink.textContent = 'Logout'; authLink.href = '#'; authLink.onclick = (e) => { e.preventDefault(); signOut(_auth).then(() => { window.location.href = 'hopa.html'; }).catch(err => console.error('Logout error:', err)); }; }
+                  if (joinLi) joinLi.style.display = 'none';
+                } else {
+                  if (authLink) { authLink.textContent = 'Login'; authLink.href = 'login.html'; authLink.onclick = null; }
+                  if (joinLi) joinLi.style.display = 'list-item';
+                }
+              });
+            }, 100);
+          });
+        });
+      } catch (err) { console.error('Auth setup error:', err); }
+    })();
+  </script>
+</body>
+
+</html>
