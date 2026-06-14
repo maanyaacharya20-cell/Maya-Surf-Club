@@ -846,10 +846,6 @@ $csrfToken = getCsrfToken();
               <label>Preferred Date</label>
               <input type="date" name="date" id="field-date" required>
             </div>
-            <div class="fg">
-              <label>Number of People</label>
-              <input type="number" name="participants" id="field-participants" min="1" max="20" placeholder="1" required>
-            </div>
           </div>
 
           <div class="fg">
@@ -915,9 +911,7 @@ $csrfToken = getCsrfToken();
         <div class="summary-row"><span class="sr-label">Activity</span><span class="sr-val" id="sum-activity">Not
             selected</span></div>
         <div class="summary-row"><span class="sr-label">Date</span><span class="sr-val" id="sum-date">—</span></div>
-        <div class="summary-row"><span class="sr-label">Participants</span><span class="sr-val" id="sum-pax">1</span>
-        </div>
-        <div class="summary-row"><span class="sr-label">Price per person</span><span class="sr-val"
+        <div class="summary-row"><span class="sr-label">Price</span><span class="sr-val"
             id="sum-price-pp">—</span></div>
         <div class="summary-total">
           <span class="st-label">Total</span>
@@ -1071,13 +1065,11 @@ $csrfToken = getCsrfToken();
     }
 
     function updateSummary() {
-      const pax = parseInt(document.querySelector('[name=participants]')?.value) || 1;
       const date = document.querySelector('[name=date]')?.value;
       document.getElementById('sum-activity').textContent = selectedName || 'Not selected';
       document.getElementById('sum-date').textContent = date ? new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
-      document.getElementById('sum-pax').textContent = pax + ' person' + (pax > 1 ? 's' : '');
       document.getElementById('sum-price-pp').textContent = selectedPrice ? '₹' + selectedPrice.toLocaleString('en-IN') : '—';
-      document.getElementById('sum-total').textContent = selectedPrice ? '₹' + (selectedPrice * pax).toLocaleString('en-IN') : '₹0';
+      document.getElementById('sum-total').textContent = selectedPrice ? '₹' + selectedPrice.toLocaleString('en-IN') : '₹0';
     }
 
     function updateBring(val) {
@@ -1086,7 +1078,6 @@ $csrfToken = getCsrfToken();
     }
 
     // Live summary updates
-    document.querySelector('[name=participants]')?.addEventListener('input', updateSummary);
     document.querySelector('[name=date]')?.addEventListener('input', updateSummary);
 
     // Category filter

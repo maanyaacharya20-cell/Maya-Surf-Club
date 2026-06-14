@@ -15,7 +15,6 @@ CREATE TABLE IF NOT EXISTS bookings (
   activity     VARCHAR(80)  NOT NULL,
   course_type  VARCHAR(160) NULL,
   date         DATE         NOT NULL,
-  participants INT          NOT NULL DEFAULT 1,
   status       ENUM('pending','confirmed','cancelled') NOT NULL DEFAULT 'pending',
   created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (booking_id),

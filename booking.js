@@ -1,6 +1,6 @@
 /**
  * Maya Surf Club — booking activity → course options
- * POST fields: name, email, phone, activity, course_type, date, participants
+ * POST fields: name, email, phone, activity, course_type, date
  * Endpoint: backend/booking.php (relative — works on any host/path)
  */
 (function () {

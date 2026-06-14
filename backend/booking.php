@@ -24,9 +24,8 @@ $phone = isset($_POST['phone']) ? trim((string)$_POST['phone']) : '';
 $activity = isset($_POST['activity']) ? trim((string)$_POST['activity']) : '';
 $course_type = isset($_POST['course_type']) ? trim((string)$_POST['course_type']) : '';
 $date = isset($_POST['date']) ? trim((string)$_POST['date']) : '';
-$participants = isset($_POST['participants']) ? (int)$_POST['participants'] : 0;
 
-if ($name === '' || $email === '' || $phone === '' || $activity === '' || $date === '' || $participants <= 0) {
+if ($name === '' || $email === '' || $phone === '' || $activity === '' || $date === '') {
     http_response_code(400);
     echo 'Please fill all required fields.';
     exit;
@@ -38,12 +37,12 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-$stmt = $conn->prepare("INSERT INTO bookings (name,email,phone,activity,date,participants,course_type,status) VALUES (?,?,?,?,?,?,?,'pending')");
+$stmt = $conn->prepare("INSERT INTO bookings (name,email,phone,activity,date,course_type,status) VALUES (?,?,?,?,?,?,'pending')");
 // allow verbose DB errors for local debugging
 $isLocalRequest = isset($_SERVER['REMOTE_ADDR']) && in_array($_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1']);
 if (!$stmt) {
     $err = $conn->error;
-    error_log('Booking insert prepare failed: ' . $err . ' -- SQL: INSERT INTO bookings (name,email,phone,activity,date,participants,course_type,status)');
+    error_log('Booking insert prepare failed: ' . $err . ' -- SQL: INSERT INTO bookings (name,email,phone,activity,date,course_type,status)');
     http_response_code(500);
     if ($isLocalRequest) {
         echo 'Server error (prepare failed): ' . $err;
@@ -53,10 +52,10 @@ if (!$stmt) {
     exit;
 }
 
-$bindOk = $stmt->bind_param("sssssis", $name, $email, $phone, $activity, $date, $participants, $course_type);
+$bindOk = $stmt->bind_param("ssssss", $name, $email, $phone, $activity, $date, $course_type);
 if ($bindOk === false) {
     $berr = $stmt->error ?: $conn->error;
-    error_log('Booking bind_param failed: ' . $berr . ' -- Params: ' . json_encode([$name,$email,$phone,$activity,$date,$participants,$course_type]));
+    error_log('Booking bind_param failed: ' . $berr . ' -- Params: ' . json_encode([$name,$email,$phone,$activity,$date,$course_type]));
     http_response_code(500);
     if ($isLocalRequest) {
         echo 'Server error (bind failed): ' . $berr;
@@ -73,7 +72,6 @@ if ($stmt->execute()) {
         'phone' => $phone,
         'activity' => $activity,
         'date' => $date,
-        'participants' => $participants,
         'course_type' => $course_type,
     ];
     $customerEmailSent = false;
@@ -103,7 +101,7 @@ if ($stmt->execute()) {
     }
 } else {
     $serr = $stmt->error ?: $conn->error;
-    error_log('Booking insert failed: ' . $serr . ' -- Params: ' . json_encode([$name,$email,$phone,$activity,$date,$participants,$course_type]));
+    error_log('Booking insert failed: ' . $serr . ' -- Params: ' . json_encode([$name,$email,$phone,$activity,$date,$course_type]));
     http_response_code(500);
     if ($isLocalRequest) {
         echo 'Server error (execute failed): ' . $serr;
